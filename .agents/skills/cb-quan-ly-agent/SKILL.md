@@ -30,6 +30,8 @@ Chạy `python3 .agents/skills/cb-quan-ly-agent/scripts/quan_ly.py` kèm một t
 | `delete ID --confirm ID` | Lưu trữ sau xác nhận |
 | `restore ID` | Đưa trợ lý tạm ngưng hoặc lưu trữ về trạng thái hoạt động |
 | `history ID` và `rollback ID --version MÃ` | Xem hoặc phục hồi một lần chỉnh sửa của trợ lý đang hoạt động |
-| `sync` | Tạo lại hướng dẫn từ cấu hình đã kiểm tra khi có yêu cầu sửa đồng bộ |
+| `sync` | Tạo lại danh mục và bản xem trước ngoại tuyến trong Bat_dau.html từ cấu hình, sổ tay và hai biểu mẫu trống |
+
+Sau khi sửa README.md hoặc mẫu trống trong `.huong_dan/Mau_thiet_lap.md` và `.huong_dan/Phieu_ky.md`, chạy `sync` rồi `check` để làm mới khung đọc. Chỉ dùng tài liệu hướng dẫn, không đưa biểu mẫu đã điền dữ liệu thật vào các tệp nguồn này.
 
 Danh mục trong `danh_sach.json` cạnh skill này là nguồn cho phần giới thiệu, trạng thái và quy tắc. Công cụ cập nhật `04_Tro_ly`, AGENTS.md, README.md và Bat_dau.html. Điều phối dùng bảng trong AGENTS.md. Kho cấu hình ngừng dùng ở `kho/` cạnh skill này. Lịch sử biên tập nằm trong `.lich_su_tro_ly/` trên máy và được Git bỏ qua. Không chuyển bản sao sang vị trí tự nạp. Nếu kiểm tra báo tài liệu đã sửa riêng, đọc và giữ lại phần cần thiết trước khi đồng bộ.

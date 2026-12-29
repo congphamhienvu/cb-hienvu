@@ -20,7 +20,8 @@ class ManagerTests(unittest.TestCase):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name)
-        files = ["AGENTS.md", "README.md", "Bat_dau.html", str(MANAGER / "danh_sach.json")]
+        files = ["AGENTS.md", "README.md", "Bat_dau.html", str(MANAGER / "danh_sach.json"),
+                 ".huong_dan/Mau_thiet_lap.md", ".huong_dan/Phieu_ky.md"]
         for pattern in (".agents/skills/cb-*/SKILL.md", ".codex/agents/cb_*.toml",
                         "04_Tro_ly/cb-*/README.md", str(MANAGER / "kho/cb-*/quy_trinh.md"),
                         str(MANAGER / "kho/cb-*/cau_hinh.toml"), str(MANAGER / "scripts/*.py")):
@@ -115,6 +116,28 @@ class ManagerTests(unittest.TestCase):
         profile.unlink()
         profile.symlink_to(self.marker)
         self.call("sync", ok=False)
+
+    def test_offline_document_previews(self):
+        source = self.root / ".huong_dan/Mau_thiet_lap.md"
+        source.write_text(source.read_text(encoding="utf-8") +
+                          "\n## Quy tắc bổ sung\n\n</template><script>demo()</script>\n",
+                          encoding="utf-8")
+        self.call("sync")
+        self.call(*CREATE)
+        html = (self.root / "Bat_dau.html").read_text(encoding="utf-8")
+        self.assertNotIn('data-tab="3"', html)
+        self.assertNotIn("Thử với dữ liệu giả", html)
+        self.assertNotIn('href="README.md"', html)
+        for key in ("handbook", "rules", "period", NEW):
+            self.assertEqual(html.count(f'<template id="doc-{key}">'), 1)
+        self.assertIn("<h3>Quy tắc bổ sung</h3>", html)
+        self.assertNotIn("<script>demo()", html)
+        self.assertIn("&lt;script&gt;demo()", html)
+        self.assertNotIn("không thay đổi", html.split('<template id="doc-rules">')[1].split("</template>")[0])
+        self.call("delete", NEW, "--confirm", NEW)
+        html = (self.root / "Bat_dau.html").read_text(encoding="utf-8")
+        self.assertNotIn(f'<template id="doc-{NEW}">', html)
+        self.call("check")
 
     def test_html_and_scope(self):
         self.call(*CREATE)

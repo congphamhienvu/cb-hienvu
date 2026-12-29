@@ -4,7 +4,7 @@
 
 ## Lần đầu
 
-1. Dùng [bài thử dữ liệu giả](.huong_dan/Thu_bang_du_lieu_gia.md) hoặc bản đã ẩn danh được công ty cho phép. Đã có sẵn tháng 2026-12. Với tháng khác, nói “Tạo thư mục công lương và BHXH tháng 01/2027 giúp tôi”.
+1. Dùng dữ liệu giả hoặc bản đã ẩn danh được công ty cho phép. Đã có sẵn tháng 2026-12. Với tháng khác, nói “Tạo thư mục công lương và BHXH tháng 01/2027 giúp tôi”.
 2. Đặt file công và file lương đang dùng vào đúng thư mục. Giữ nguyên tên, số lượng, sheet và công thức. Nếu một file chứa cả hai, giữ một bản trong 02_Tinh_luong và chỉ rõ sheet được phép đọc. Đừng chia sẻ cả thư mục tháng cho nơi chỉ được xem công.
 3. Nói “Xem file công lương tháng 12/2026 giúp tôi. Giải thích mỗi sheet dùng làm gì và hỏi những chỗ chưa rõ. Chưa sửa hoặc tính gì cả”.
 4. Khi đã xác nhận, bạn có thể nói “Ghi nhớ cách đọc file cho các tháng sau”. Trợ lý lưu quy ước không chứa giá trị cá nhân tại `03_Cong_Luong/Quy_uoc.md` khi được phép. Tháng sau, trợ lý kiểm tra lại nếu cột, đơn vị, quy tắc hoặc thời gian áp dụng thay đổi.
@@ -71,6 +71,8 @@ Sau khi thay đổi, tải lại trang hướng dẫn. Mở phiên Codex mới n
 Không dùng tiền lương thật trước khi xác minh quyền xử lý và thử đối chiếu với kỳ đã được công ty duyệt. Lương nháp, đối soát và điều chỉnh để riêng từng phiên bản trong 02_Tinh_luong. Quyền đọc chỉ do hệ thống công ty thiết lập. Người được phân quyền quyết định phê duyệt, gửi phiếu, nộp bảo hiểm và chuyển tiền.
 
 ## Khi cần xem thêm
+
+Chọn **Sổ tay**, **Quy tắc công ty** hoặc **Phiếu kỳ tùy chọn** ở cuối trang để xem ngay trong khung đọc. Bấm **Đóng** hoặc phím **Esc** để quay lại. Trang hoạt động cả khi không có mạng.
 
 - Các biểu mẫu đều tùy chọn. Xem [mẫu cột Excel](.huong_dan/Mau_cot.md), [quy tắc công ty](.huong_dan/Mau_thiet_lap.md) và [phiếu kỳ](.huong_dan/Phieu_ky.md).
 - Cách chọn trợ lý có trong [hướng dẫn chung](AGENTS.md). [Quản lý trợ lý](.agents/skills/cb-quan-ly-agent/SKILL.md) cập nhật các hồ sơ trong 04_Tro_ly, bảng điều phối và giao diện từ cùng danh mục. Các cấu hình ở `.codex/agents` và các skill ở `.agents/skills`.

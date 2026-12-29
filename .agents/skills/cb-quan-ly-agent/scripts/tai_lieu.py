@@ -2,6 +2,7 @@
 import html
 import json
 from pathlib import Path
+from xem_truoc import preview
 
 ROOT = Path(__file__).resolve().parents[4]
 MANAGER = ROOT / ".agents/skills/cb-quan-ly-agent"
@@ -113,5 +114,13 @@ def documents(rows):
     result[ROOT / "README.md"] = replace_block(ROOT / "README.md", "\n".join(listing))
     data = json.dumps(rows, ensure_ascii=False, indent=2).replace("<", r"\u003c")
     block = '<script type="application/json" id="assistants">\n' + data + '\n</script>'
-    result[ROOT / "Bat_dau.html"] = replace_block(ROOT / "Bat_dau.html", block)
+    # Chỉ nhúng sổ tay, hai mẫu trống và hồ sơ trợ lý đã sinh. Không quét kho nghiệp vụ.
+    guides = [
+        preview("handbook", result[ROOT / "README.md"]),
+        preview("rules", read(ROOT / ".huong_dan/Mau_thiet_lap.md")),
+        preview("period", read(ROOT / ".huong_dan/Phieu_ky.md")),
+    ]
+    guides.extend(preview(row["id"], result[card(row["id"])])
+                  for row in rows if row["status"] != "archived")
+    result[ROOT / "Bat_dau.html"] = replace_block(ROOT / "Bat_dau.html", "\n".join([block, *guides]))
     return result
