@@ -7,6 +7,7 @@ import re
 ACTIONS = {
     "Bat_dau.html": "home",
     "Bat_dau.html#tro-ly": "roles",
+    "Bat_dau.html#tai-lieu": "documents",
     "04_Tro_ly/": "roles",
     ".huong_dan/Mau_thiet_lap.md": "rules",
     ".huong_dan/Phieu_ky.md": "period",

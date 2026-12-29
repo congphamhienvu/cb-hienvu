@@ -185,6 +185,100 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0}
  .top,.intro,.bar{padding:4px 0}nav,.menu,button,.btn,.note,.bar>div{display:none!important}
  .layout,.two{display:block}.box{break-inside:avoid;margin-bottom:12px}.wrap{padding:0}body{background:white;font-size:12px}
 }
+/* Danh sách tài liệu */
+nav{gap:clamp(12px,2.15vw,28px)}
+nav button{white-space:nowrap}
+.folder-target{display:flex;gap:7px;align-items:center;color:var(--accent);font-size:14px;padding:3px 0}
+.folder-target .icon{width:16px;height:16px}
+.folder-target:hover{text-decoration:underline;text-underline-offset:3px}
+.files-head,.files-tools,.files-bottom,.file-query,.file-meta,.file-title,.files-controls,.file-filter{display:flex;align-items:center;gap:10px}
+.files-head,.files-bottom,.files-controls{justify-content:space-between;flex-wrap:wrap}
+.files-head{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.files-head h2{font-size:22px;margin:0;letter-spacing:-.45px}
+.files-head p{font-size:13px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.files-head>div:first-child{flex:1 1 220px;min-width:0}
+.files-tools{flex-wrap:wrap}
+.files-tools button{min-height:40px}
+.files-controls{margin:16px 0 10px}
+.file-query{padding:0 12px;flex:1 1 222px;min-width:0;height:42px;color:var(--muted);border:1px solid #cbdad3;border-radius:10px;background:white}
+.file-query input{width:100%;min-width:0;border:0;padding:0;outline:none;font-weight:400;font-size:14px;color:var(--ink)}
+.file-query:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #12826724}
+.files-controls select{max-width:min(100%,245px)}
+.file-filter{font-size:14px;color:var(--ink2);cursor:pointer}
+.files-bottom{font-size:13px;color:var(--muted);margin:13px 0}
+.files-bottom p{overflow-wrap:anywhere}
+.file-list{margin:0;list-style:none;padding:0}
+.file-list li{margin:0;border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.file-list li:last-child{padding-bottom:2px}
+.file-list .file-title{min-width:0;gap:12px}
+.file-icon{color:#236958;background:#e4f4ee;display:grid;place-items:center;width:40px;height:44px;border-radius:9px;flex-shrink:0}
+.file-icon.pdf{color:#aa4939;background:#fff0ea}
+.file-icon.word{color:#3d6195;background:#eaf2fc}
+.file-icon.other{color:#62746d;background:#f1f4f3}
+.file-icon .icon{width:21px;height:21px}
+.file-title b,.file-title small{display:block;overflow-wrap:anywhere}
+.file-title b{font-size:15px;line-height:1.4;font-weight:630}
+.file-title small{font-size:13px}
+.file-meta{flex-wrap:wrap;font-size:12px;color:var(--muted);gap:5px 12px;margin-top:3px;font-variant-numeric:tabular-nums}
+.file-list .smallbtn .icon{width:15px;height:15px}
+.file-list a.smallbtn{text-decoration:none}
+.law-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px}
+.law-actions a{white-space:nowrap}
+.law-actions .smallbtn{background:var(--tint);border-color:transparent}
+.law-actions .smallbtn:hover{background:#cdeade}
+.file-title small{unicode-bidi:plaintext}
+@media(max-width:760px){
+ .file-list li.law-row{grid-template-columns:1fr}
+ .law-actions{margin:0 0 0 52px}
+}
+.file-empty{text-align:center;padding:36px 12px}
+.file-list li.file-empty{display:block;padding:32px 12px}
+.file-empty .icon{width:34px;height:34px;color:var(--accent);margin-bottom:12px}
+.file-empty p{max-width:47ch;margin:8px auto 0;color:var(--muted)}
+.file-empty button{margin-top:15px}
+.files-side h2{font-size:13px;letter-spacing:.04em;padding:6px 12px;margin:0 0 4px;color:var(--muted)}
+.files-side .step{font-size:14px;padding:13px 10px;min-height:48px}
+.files-side .step>span:nth-child(2){flex:1;min-width:0}
+.files-side .step small{overflow-wrap:anywhere}
+.file-count{font-size:12px;font-weight:500;opacity:.9;flex:none}
+.files-side .under{display:block}
+#file-more{margin:16px auto 0}
+#file-more[hidden],.files-tools [hidden],.files-controls [hidden],.file-filter[hidden]{display:none}
+#file-more:not([hidden]){display:flex}
+.file-warning{color:#8f521c;font-size:14px;padding-top:10px}
+.file-warning:empty{display:none}
+@media(max-width:980px){
+ .files-side .step{gap:6px;padding:12px 7px}
+ .files-controls select{flex:1 1 150px;max-width:100%}
+ .files-controls .file-query{flex-basis:100%}
+}
+@media(max-width:760px){
+ .files-side .under,.files-side h2{display:none}
+ .files-side .menu{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .files-side .step{justify-content:center;text-align:center;font-size:13px;padding:10px 6px}
+ .files-side .step .num,.files-side .file-count{display:none}
+ .files-controls select,.file-query input{font-size:16px}
+ .files-head h2{font-size:20px}
+ .files-tools{gap:8px}
+}
+@media(max-width:560px){
+ .top{gap:8px}.top nav{gap:9px}.top nav .icon{display:none}.top nav button{font-size:13px;padding:0 1px}
+ .files-head{align-items:flex-start}
+ .files-controls select{flex-basis:100%;width:100%}
+ .file-list li{gap:9px}
+ .file-title b{font-size:14px}.file-title small{font-size:12px}
+ .file-icon{height:35px;width:31px}
+ .file-list .file-title{gap:8px;align-items:flex-start}
+ .law-actions{margin-left:39px}
+ .file-list .smallbtn{padding:7px 9px;font-size:12px}
+ .file-list .copy-path span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .file-list .copy-path{min-width:38px;min-height:38px}
+}
+@media(max-width:390px){
+ .top nav{gap:0;justify-content:space-between;flex:1;max-width:290px}
+ .top nav button{font-size:12px}
+ .files-side .step{font-size:12px}
+}
 /* Khung đọc tài liệu ngoại tuyến */
 .bar>div{flex-wrap:wrap;gap:8px 18px}
 .bar button,.doc-body button{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:500;text-align:left}
@@ -238,6 +332,8 @@ html:has(#reader[open]){overflow:hidden}
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="ic-document" viewBox="0 0 24 24"><path d="M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm8 0v6h5M8 13h7M8 17h5"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
 <symbol id="ic-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
 <symbol id="ic-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
 <symbol id="ic-calendar" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 3v4m8-4v4M3 10h18M8 15h3"/></symbol>
@@ -261,6 +357,7 @@ html:has(#reader[open]){overflow:hidden}
   <nav aria-label="Nội dung">
    <button data-tab="0"><svg aria-hidden="true" class="icon"><use href="#ic-process"></use></svg>Quy trình</button>
    <button data-tab="1"><svg aria-hidden="true" class="icon"><use href="#ic-folder"></use></svg>Thư mục</button>
+   <button data-tab="5"><svg aria-hidden="true" class="icon"><use href="#ic-document"></use></svg>Tài liệu</button>
    <button data-tab="4"><svg aria-hidden="true" class="icon"><use href="#ic-people"></use></svg>Trợ lý</button>
   </nav>
  </div>
@@ -269,7 +366,7 @@ html:has(#reader[open]){overflow:hidden}
 <section class="intro" aria-labelledby="page-title">
  <div>
   <h1 id="page-title">Trợ lý công lương &amp; BHXH</h1>
-  <p>Chọn tháng và công việc, rồi sao chép câu lệnh vào Codex.</p>
+  <p id="page-intro">Chọn tháng và công việc, rồi sao chép câu lệnh vào Codex.</p>
  </div>
  <div class="period" role="group" aria-label="Kỳ làm việc">
   <span>Kỳ làm việc</span>
@@ -286,7 +383,7 @@ html:has(#reader[open]){overflow:hidden}
 </section>
 <main id="view"><noscript>Bật JavaScript để chọn kỳ hoặc xem README.md để đọc hướng dẫn.</noscript></main>
 <footer class="bar">
-<span>Trang chỉ hiển thị hướng dẫn. Mọi thao tác với file đều thực hiện qua Codex.</span>
+<span>Trang hoạt động ngoại tuyến. Danh sách tệp trên máy chỉ hiển thị trong phiên này.</span>
 <div>
 <button type="button" data-open="handbook" aria-haspopup="dialog">Sổ tay</button>
 <button type="button" data-open="rules" aria-haspopup="dialog">Quy tắc công ty</button>
@@ -294,6 +391,7 @@ html:has(#reader[open]){overflow:hidden}
 </div>
 </footer>
 </div>
+<input type="file" id="directory-input" webkitdirectory multiple hidden>
 <dialog id="reader" aria-labelledby="doc-label">
 <header class="doc-header">
 <span id="doc-label"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg><span id="doc-name"></span></span>
@@ -404,6 +502,14 @@ html:has(#reader[open]){overflow:hidden}
 │       └── 02_Tinh_luong/
 └── 04_Tro_ly/</pre>
 <p>Các thư mục nghiệp vụ ban đầu trống. Đặt sổ BHXH dùng xuyên tháng ngay trong <code>02_BHXH</code> nếu có. Theo dõi hồ sơ đang mở bằng cùng mã cho đến khi có kết quả. Thư mục <code>01_Phap_luat/BHXH</code> dành cho văn bản quy định, còn <code>02_BHXH</code> dành cho hồ sơ nghiệp vụ.</p>
+<h3>Xem tài liệu</h3>
+<p>Trong <button type="button" data-open="documents">Tài liệu</button>, chọn <strong>Pháp luật</strong> để tìm theo tên hoặc số văn bản. <strong>Mở PDF</strong> dùng bản lưu trong <code>01_Phap_luat</code> trên máy. Nếu bạn vừa tải dự án từ GitHub hoặc đã di chuyển PDF, dùng <strong>Nguồn Chính phủ</strong> để đọc bản gốc trực tuyến.</p>
+<p>Để xem danh sách thực tế sau khi thêm tài liệu, bấm <strong>Chọn thư mục</strong> và chọn <code>01_Phap_luat</code> hoặc thư mục nghiệp vụ được phép xem. Trình duyệt có thể yêu cầu xác nhận cho cả thư mục con. Trang xử lý danh sách tại máy và không tải tệp lên mạng.</p>
+<ul>
+<li>Tìm theo tên hoặc đường dẫn, có thể gõ tiếng Việt không dấu. Lọc theo loại tệp, thư mục con hoặc đúng tên tháng như <code>2026-12</code>.</li>
+<li>Chọn <strong>Trên máy</strong> để xem toàn bộ tệp đã chọn. Tệp ẩn và tệp tạm của Excel được bỏ qua. Tên, đường dẫn tương đối, dung lượng và ngày sửa giúp phân biệt các bản cùng tên.</li>
+<li>Dùng <strong>Làm mới</strong> sau khi thêm tệp. Một số trình duyệt cần chọn lại thư mục. <strong>Bỏ chọn</strong> hoặc tải lại trang để xóa danh sách khỏi phiên hiện tại. Tệp gốc vẫn ở nguyên trên máy.</li>
+</ul>
 <h3>Danh sách trợ lý</h3>
 <p>Mở <button type="button" data-open="roles">mục Trợ lý</button> để xem nhiệm vụ, quy tắc và sao chép câu lệnh. Trong <button type="button" data-open="roles">04_Tro_ly</button>, mỗi trợ lý có một thư mục riêng cùng cấp. Quản lý và điều phối là hai skill của phiên chính. Các trợ lý nghiệp vụ có cấu hình agent riêng. Bạn có thể giao việc bằng lời trong cùng cuộc trò chuyện.</p>
 <div class="doc-grid short" tabindex="0" role="region" aria-label="Trợ lý"><table><thead><tr><th scope="col">Trợ lý</th><th scope="col">Trạng thái</th><th scope="col">Câu lệnh ví dụ</th></tr></thead><tbody><tr><td><button type="button" data-open="cb-quan-ly-agent">Quản lý trợ lý</button></td><td>Đang dùng</td><td>Cho tôi xem các trợ lý đang có và những nhiệm vụ có thể bị trùng.</td></tr><tr><td><button type="button" data-open="cb-dieu-phoi">Điều phối</button></td><td>Đang dùng</td><td>Tạo thư mục công lương và BHXH tháng 12/2026 giúp tôi, giữ nguyên các file đã có.</td></tr><tr><td><button type="button" data-open="cb-phap-ly">Tra cứu pháp luật</button></td><td>Đang dùng</td><td>Tra quy định về đóng BHXH khi nghỉ không lương trong tháng 12/2026. Hãy hỏi tôi ngày phát sinh và dữ kiện còn thiếu trước khi kết luận.</td></tr><tr><td><button type="button" data-open="cb-excel">Kiểm tra Excel</button></td><td>Đang dùng</td><td>Xem các file chấm công tháng 12/2026. Giải thích từng sheet, tìm cột sai kiểu và công thức bất thường. Chỉ báo cáo.</td></tr><tr><td><button type="button" data-open="cb-cham-cong">Chấm công</button></td><td>Đang dùng</td><td>Tìm ca thiếu lượt ra, nghỉ trùng công và giờ tăng ca chưa được duyệt trong tháng 12/2026.</td></tr><tr><td><button type="button" data-open="cb-bhxh">Bảo hiểm xã hội</button></td><td>Đang dùng</td><td>Rà hồ sơ BHXH còn mở đến tháng 12/2026, nêu hồ sơ cần bổ sung và việc ảnh hưởng đến lương.</td></tr><tr><td><button type="button" data-open="cb-tinh-luong">Tính lương</button></td><td>Đang dùng</td><td>Rà đầu vào kỳ 12/2026. Chỉ lập bản lương nháp mới cho phần đủ căn cứ và báo rõ phần còn thiếu.</td></tr><tr><td><button type="button" data-open="cb-doi-soat">Đối soát lương</button></td><td>Đang dùng</td><td>Đối soát lương tháng 12/2026 với nguồn đã duyệt và kỳ trước nếu có. Báo chênh lệch từng mã, kể cả các lỗi bù trừ.</td></tr></tbody></table></div>
@@ -415,7 +521,7 @@ html:has(#reader[open]){overflow:hidden}
 <li>“Cho tôi xem lịch sử sửa trợ lý Excel” hoặc “Khôi phục bản trước lần sửa gần nhất.”</li>
 </ul>
 <p>Khi bạn xác nhận xóa một trợ lý nghiệp vụ, công cụ chuyển cấu hình vào kho và gỡ khỏi danh sách đang dùng. Có thể yêu cầu khôi phục bằng tên. Tạm ngưng vẫn giữ hướng dẫn trong 04_Tro_ly. Lịch sử sửa lưu riêng trên máy, Git bỏ qua <code>.lich_su_tro_ly</code>. Các cấu hình và hướng dẫn có thể được đưa lên repo công khai. Đừng lưu hồ sơ hay tên nhân viên trong đó.</p>
-<p>Sau khi thay đổi, tải lại trang hướng dẫn. Mở phiên Codex mới nếu danh sách chưa được nạp lại. Trang HTML chỉ giúp soạn câu lệnh, mọi thao tác thay đổi thực hiện trong Codex.</p>
+<p>Sau khi thay đổi cấu hình, tải lại trang hướng dẫn. Mở phiên Codex mới nếu danh sách chưa được nạp lại.</p>
 <h3>Nhịp làm việc</h3>
 <div class="doc-grid short" tabindex="0" role="region" aria-label="Khi nào"><table><thead><tr><th scope="col">Khi nào</th><th scope="col">Bạn có thể nói</th></tr></thead><tbody><tr><td>Hằng ngày</td><td>Rà các hồ sơ BHXH tháng này và hồ sơ còn mở từ tháng trước.</td></tr><tr><td>Có thay đổi</td><td>Tra quy định trong kho pháp luật và dẫn căn cứ đúng ngày phát sinh.</td></tr><tr><td>Đầu tháng</td><td>Tạo thư mục công lương tháng 01/2027, giữ nguyên dữ liệu đã có.</td></tr><tr><td>Khi nhận bảng</td><td>Kiểm tra file công của tháng, báo cột lạ, ca trùng và giờ còn thiếu.</td></tr><tr><td>Cuối kỳ công</td><td>Tổng hợp công và tách giờ làm thêm chưa duyệt.</td></tr><tr><td>Sau duyệt công</td><td>Dùng công đã duyệt, khoản phát sinh, BHXH và quy tắc đã xác nhận để lập bản lương nháp mới.</td></tr><tr><td>Trước duyệt chi</td><td>Đối soát từng mã và khoản với nguồn, so với tháng trước nếu có.</td></tr></tbody></table></div>
 <p>Không dùng tiền lương thật trước khi xác minh quyền xử lý và thử đối chiếu với kỳ đã được công ty duyệt. Lương nháp, đối soát và điều chỉnh để riêng từng phiên bản trong 02_Tinh_luong. Quyền đọc chỉ do hệ thống công ty thiết lập. Người được phân quyền quyết định phê duyệt, gửi phiếu, nộp bảo hiểm và chuyển tiền.</p>
@@ -424,7 +530,7 @@ html:has(#reader[open]){overflow:hidden}
 <ul>
 <li>Các biểu mẫu đều tùy chọn. Xem <button type="button" data-open="columns">mẫu cột Excel</button>, <button type="button" data-open="rules">quy tắc công ty</button> và <button type="button" data-open="period">phiếu kỳ</button>.</li>
 <li>Cách chọn trợ lý có trong hướng dẫn chung. <button type="button" data-open="roles">Quản lý trợ lý</button> cập nhật các hồ sơ trong 04_Tro_ly, bảng điều phối và giao diện từ cùng danh mục. Các cấu hình ở <code>.codex/agents</code> và các skill ở <code>.agents/skills</code>.</li>
-<li>Trang HTML chỉ giúp xem hướng dẫn và sao chép câu lệnh. Trang không đọc file, tạo thư mục hay tự nộp hồ sơ. Hãy dán câu lệnh vào Codex để thực hiện.</li>
+<li>Tab Tài liệu chỉ liệt kê thông tin tệp trong thư mục bạn chọn. Khi muốn phân tích file hoặc tạo thư mục, hãy gửi yêu cầu trong Codex.</li>
 </ul>
 </template>
 <template id="doc-columns">
@@ -710,6 +816,293 @@ function showDirectory(){
 }
 function openDirectory(){selectedRole=manager;selectedAction='example';render(4);window.scrollTo(0,0)}
 
+// Chỉ lập danh mục cố định cho các văn bản đã công khai. Không đưa hồ sơ cá nhân vào đây.
+const publicLaws=[
+  ["Luật Bảo hiểm xã hội","41/2024/QH15",88,"BHXH/41-2024-QH15_Luat_Bao_hiem_xa_hoi.pdf","2024/9/41-2024-qh15.pdf"],
+  ["Luật Thuế thu nhập cá nhân","109/2025/QH15",15,"Thue_TNCN/109-2025-QH15_Luat_Thue_thu_nhap_ca_nhan.pdf","2026/01/luat109-2025.pdf"],
+  ["Bộ luật Lao động (văn bản hợp nhất)","18/VBHN-VPQH",86,"Lao_dong/18-VBHN-VPQH_Bo_luat_Lao_dong.pdf","2026/02/18-vbhn-vpqh.pdf"]
+].map(([name,number,pages,relative,source])=>{
+ const path='01_Phap_luat/'+relative
+ return {name,number,pages,path,source:'https://datafiles.chinhphu.vn/cpp/files/vbpq/'+source,
+         folder:path.slice(0,path.lastIndexOf('/')),group:'01_Phap_luat',type:'pdf'}
+})
+
+// Danh sách do người dùng chọn chỉ lưu trong phiên hiện tại.
+const library={
+ group:'01_Phap_luat', folder:null, query:'', subfolder:'', type:'', current:false,
+ limit:40, busy:false, error:'', request:0
+}
+const docGroups=[
+ ['guides','Hướng dẫn','book','Sổ tay và biểu mẫu'],
+ ['01_Phap_luat','Pháp luật','compare','01_Phap_luat'],
+ ['02_BHXH','Hồ sơ BHXH','shield','02_BHXH'],
+ ['03_Cong_Luong','Công lương','wallet','03_Cong_Luong'],
+ ['04_Tro_ly','Trợ lý','people','04_Tro_ly'],
+ ['local','Trên máy','folder','Thư mục đã chọn']
+]
+const projectFolders=docGroups.slice(1,5).map(g=>g[0])
+const guideList=[
+ ['handbook','Sổ tay C&B','README.md'],
+ ['rules','Quy tắc công ty','.huong_dan/Mau_thiet_lap.md'],
+ ['period','Phiếu kiểm soát kỳ lương','.huong_dan/Phieu_ky.md'],
+ ['columns','Tiêu đề bảng Excel','.huong_dan/Mau_cot.md']
+].map(([key,name,path])=>({key,name,path,group:'guides'}))
+const roleGuides=roles.map(a=>({key:a.id,name:a.title,path:'04_Tro_ly/'+a.id+'/README.md',group:'04_Tro_ly'}))
+const viOrder=new Intl.Collator('vi',{numeric:true,sensitivity:'base'})
+const dateLabel=new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'})
+const cleanText=s=>s.toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
+const ignoreName=s=>!s||s.startsWith('.')||s.startsWith('~$')||['thumbs.db','desktop.ini','__macosx'].includes(s.toLowerCase())
+const fileType=name=>{
+ const ext=name.split('.').pop().toLowerCase()
+ if(['xls','xlsx','xlsm','xlsb','ods','csv','tsv'].includes(ext))return 'excel'
+ if(['doc','docx','rtf','odt'].includes(ext))return 'word'
+ if(ext==='pdf')return 'pdf'
+ if(['jpg','jpeg','png','webp','gif','tiff','tif','heic'].includes(ext))return 'image'
+ return 'other'
+}
+function fileInfo(f,relative){
+ const parts=relative.split('/')
+ if(parts.some(ignoreName))return null
+ const pathParts=!projectFolders.includes(parts[0])&&projectFolders.includes(parts[1])?parts.slice(1):parts
+ const group=projectFolders.includes(pathParts[0])?pathParts[0]:'local'
+ const path=pathParts.join('/')
+ const folder=pathParts.slice(0,-1).join('/')
+ return {name:f.name,path,folder,group,type:fileType(f.name),modified:f.lastModified,size:f.size}
+}
+function formatBytes(size){
+ if(size<1024)return size+' B'
+ const n=Math.min(3,Math.floor(Math.log(size)/Math.log(1024)))
+ return (size/1024**n).toLocaleString('vi-VN',{maximumFractionDigits:1})+' '+['B','KB','MB','GB'][n]
+}
+function resetFilters(){
+ Object.assign(library,{query:'',subfolder:'',type:'',current:false,limit:40})
+}
+function openLibrary(group){
+ library.group=group
+ resetFilters()
+ render(5)
+ window.scrollTo(0,0)
+}
+function entriesFor(group){
+ if(group==='guides')return guideList
+ if(group==='local')return library.folder?.items||[]
+ const matches=library.folder?.items.filter(d=>d.group===group)||[]
+ if(group==='01_Phap_luat'&&!matches.length&&library.folder?.name!==group)return publicLaws
+ return group==='04_Tro_ly'&&!matches.length?roleGuides:matches
+}
+function setSelection(name,items,handle=null,skipped=0){
+ items.sort((a,b)=>viOrder.compare(a.path,b.path))
+ const groups=new Set(items.map(d=>d.group))
+ const group=projectFolders.includes(name)?name:
+   projectFolders.includes(library.group)&&groups.has(library.group)?library.group:
+   groups.size===1?items[0].group:'local'
+ resetFilters()
+ library.group=group
+ library.folder={name,items,handle}
+ library.error=skipped?'Không thể lấy thông tin của '+skipped+' mục. Danh sách có thể chưa đầy đủ.':''
+ library.busy=false
+ if(tab===5)showLibrary()
+}
+function forgetSelection(){
+ ++library.request
+ Object.assign(library,{folder:null,busy:false,error:''})
+ el('directory-input').value=''
+ openLibrary('guides')
+}
+// Các trình duyệt có bộ chọn thư mục gốc hỗ trợ làm mới mà không chọn lại.
+async function chooseDirectory(refresh=false){
+ if(library.busy)return
+ const input=el('directory-input')
+ if(library.useInput||!window.showDirectoryPicker||(refresh&&!library.folder?.handle)){
+   input.value=''
+   input.click()
+   return
+ }
+ const request=++library.request
+ let handle
+ try{
+   handle=refresh?library.folder.handle:await window.showDirectoryPicker({mode:'read'})
+ }catch(error){
+   if(error.name==='AbortError')return
+   library.useInput=true
+   library.error='Trình duyệt sẽ dùng cách chọn tệp thay thế. Bấm chọn thư mục một lần nữa.'
+   if(tab===5)showLibrary()
+   return
+ }
+ if(request!==library.request)return
+ library.busy=true
+ library.error=''
+ if(tab===5)showLibrary()
+ const items=[],pending=[[handle,handle.name]]
+ let skipped=0
+ while(pending.length&&library.request===request){
+   const [folder,prefix]=pending.pop()
+   try{
+     for await(const entry of folder.values()){
+       if(request!==library.request)return
+       if(ignoreName(entry.name))continue
+       const path=prefix+'/'+entry.name
+       if(entry.kind==='directory')pending.push([entry,path])
+       else{
+         try{
+           const item=fileInfo(await entry.getFile(),path)
+           if(item)items.push(item)
+         }catch{skipped++}
+       }
+     }
+   }catch{skipped++}
+ }
+ if(request===library.request)setSelection(handle.name,items,handle,skipped)
+}
+el('directory-input').addEventListener('change',e=>{
+ const input=e.currentTarget, files=Array.from(input.files)
+ input.value=''
+ if(!files.length)return
+ ++library.request
+ const root=files[0].webkitRelativePath?.split('/')[0]||'Tệp đã chọn'
+ const items=files.map(f=>fileInfo(f,f.webkitRelativePath||f.name)).filter(Boolean)
+ setSelection(root,items)
+})
+function filterFiles(){
+ const items=entriesFor(library.group)
+ const tokens=cleanText(library.query.trim()).split(/\s+/)
+ const matches=items.filter(d=>{
+   if(library.type&&d.type!==library.type)return false
+   if(library.subfolder&&d.folder!==library.subfolder)return false
+   if(library.current&&!d.path.split('/').includes(period()))return false
+   const words=cleanText(d.name+' '+d.path+' '+(d.number||''))
+   return tokens.every(token=>words.includes(token))
+ })
+ const list=el('file-list')
+ list.replaceChildren()
+ el('file-total').textContent=(matches.length===items.length?matches.length:matches.length+' / '+items.length)+' tài liệu'
+ el('file-more').hidden=matches.length<=library.limit
+ el('file-more').textContent='Xem thêm '+Math.min(40,Math.max(0,matches.length-library.limit))+' tài liệu'
+ if(!matches.length){
+   const empty=document.createElement('li')
+   empty.className='file-empty'
+   if(library.busy){
+     empty.textContent='Đang kiểm tra các thư mục con…'
+     list.append(empty)
+     return
+   }
+   const filtered=items.length>0
+   const title=filtered?'Không có tài liệu phù hợp':library.folder?'Chưa có tệp trong nhóm này':'Chọn thư mục trên máy'
+   const message=filtered?'Thử đổi từ khóa hoặc bỏ bớt bộ lọc.':library.folder?'Có thể thư mục trống hoặc bạn đang xem nhóm khác. Chọn lại thư mục nếu vừa thêm tệp.':'Chọn thư mục cần xem để liệt kê cả các tệp trong thư mục con. Trang chỉ lấy thông tin tệp, không tải lên mạng.'
+   empty.innerHTML='<div>'+icon(filtered?'search':'folder')+'<h3>'+title+'</h3><p>'+message+'</p><button class="smallbtn">'+(filtered?'Xóa bộ lọc':library.folder?'Xem tất cả tệp đã chọn':'Chọn thư mục')+'</button></div>'
+   if(!filtered&&library.folder&&!library.folder.items.length)empty.querySelector('button').textContent='Đổi thư mục'
+   empty.querySelector('button').onclick=()=>{if(filtered){resetFilters();showLibrary()}else if(library.folder?.items.length)openLibrary('local');else chooseDirectory()}
+   list.append(empty)
+   return
+ }
+ for(const item of matches.slice(0,library.limit)){
+   const li=document.createElement('li')
+   const kind=item.key?'book':item.type==='excel'?'sheet':'document'
+   li.innerHTML='<div class="file-title"><span class="file-icon '+(item.type||'guide')+'">'+icon(kind)+'</span><div><b></b><small></small></div></div><button class="smallbtn"></button>'
+   li.querySelector('b').textContent=item.name
+   li.querySelector('small').textContent=item.key?item.path:item.folder+'/'
+   const action=li.querySelector('button')
+   if(item.key){
+     action.textContent='Xem'
+     action.dataset.open=item.key
+     action.setAttribute('aria-haspopup','dialog')
+     action.setAttribute('aria-label','Xem '+item.name)
+   }else{
+     const meta=document.createElement('div')
+     meta.className='file-meta'
+     li.querySelector('small').after(meta)
+     if(item.source){
+       li.classList.add('law-row')
+       li.querySelector('small').textContent=item.number+' · PDF · '+item.pages+' trang'
+       meta.textContent=item.folder+'/'
+       const links=document.createElement('div')
+       links.className='law-actions'
+       for(const [label,url] of [['Nguồn Chính phủ',item.source],['Mở PDF',item.path]]){
+         const link=document.createElement('a')
+         link.textContent=label
+         link.href=url
+         link.rel='noopener noreferrer'
+         link.target='_blank'
+         link.setAttribute('aria-label',label+' · '+item.name+' (mở tab mới)')
+         if(url===item.path)link.className='smallbtn'
+         links.append(link)
+       }
+       action.replaceWith(links)
+     }else{
+       const ext=item.name.includes('.')?item.name.split('.').pop().toUpperCase():''
+       meta.textContent=[ext,formatBytes(item.size),dateLabel.format(item.modified)].filter(Boolean).join('  ·  ')
+       action.classList.add('copy-path')
+       action.title='Sao chép đường dẫn tương đối'
+       action.setAttribute('aria-label','Sao chép đường dẫn của '+item.name)
+       action.innerHTML=icon('copy')+'<span>Sao chép đường dẫn</span>'
+       action.onclick=()=>copy(item.path,'Đã sao chép đường dẫn tương đối.')
+     }
+   }
+   list.append(li)
+ }
+}
+function showLibrary(){
+ const {group,folder,busy}=library
+ const entries=entriesFor(group)
+ const legalIndex=entries===publicLaws
+ const local=!legalIndex&&(group==='local'||projectFolders.includes(group)&&!entries.some(d=>d.key))
+ const folderNames=local?[...new Set(entries.map(d=>d.folder).filter(Boolean))].sort(viOrder.compare):[]
+ const currentGroup=docGroups.find(g=>g[0]===group)
+ const isFileMode=local&&entries.length>0
+ const scopeLabel=group==='local'?'Tất cả tệp đã chọn':currentGroup[1]
+ const menu=docGroups.map(([key,title,image,hint])=>{
+   const count=entriesFor(key).length
+   return '<button class="step" data-group="'+key+'" aria-pressed="'+(group===key)+'"><span class="num">'+icon(image)+'</span><span>'+title+'<small>'+hint+'</small></span><span class="file-count">'+(count||'')+'</span></button>'
+ }).join('')
+ view.innerHTML='<div class="layout"><aside class="files-side"><h2>Nguồn tài liệu</h2><div class="menu" role="group" aria-label="Nguồn tài liệu">'+menu+
+  '</div><div class="under"><b>Tệp trên máy</b><br>Chọn thư mục cần xem. Tên tệp và đường dẫn chỉ được giữ trong bộ nhớ của trang này.</div></aside>'+
+  '<section class="box" id="files-panel" aria-label="Danh sách tài liệu"><div class="files-head"><div><h2>'+scopeLabel+'</h2><p id="file-source"></p></div>'+
+  '<div class="files-tools"><button type="button" class="btn" id="pick-files">'+icon('folder')+(folder?'Đổi thư mục':'Chọn thư mục')+'</button>'+
+  '<button type="button" class="smallbtn" id="refresh-files">Làm mới</button><button type="button" class="smallbtn" id="clear-files">Bỏ chọn</button></div></div>'+
+  '<div class="file-warning" id="file-warning" role="status"></div>'+
+  '<div class="files-controls"><label class="file-query">'+icon('search')+'<input type="search" id="file-search" placeholder="Tìm tên tệp hoặc thư mục" aria-label="Tìm tên tệp hoặc thư mục" autocomplete="off" spellcheck="false"></label>'+
+  '<select id="subfolder" aria-label="Lọc theo thư mục"><option value="">Tất cả thư mục</option></select>'+
+  '<select aria-label="Lọc loại tệp" id="file-type"><option value="">Tất cả loại tệp</option><option value="pdf">PDF</option><option value="excel">Excel và CSV</option><option value="word">Word</option><option value="image">Hình ảnh</option><option value="other">Khác</option></select></div>'+
+  '<div class="files-bottom"><p id="file-total" role="status"></p><label class="file-filter"><input id="current-period" type="checkbox">Chỉ thư mục '+period()+'</label></div>'+
+  '<ul class="file-list" id="file-list"></ul><button class="smallbtn" id="file-more" hidden></button></section></div>'
+ const status=el('file-source')
+ status.textContent=busy?'Đang lấy danh sách tệp…':legalIndex?'Mở PDF trên máy hoặc xem bản gốc tại Cổng Thông tin điện tử Chính phủ.':local?(folder?'Đang xem '+folder.name+' và các thư mục con.':'Chưa chọn thư mục trên máy.'):'Tài liệu có sẵn trong sổ tay. Chọn Xem để đọc ngay.'
+ el('file-warning').textContent=library.error
+ const pick=el('pick-files'),refresh=el('refresh-files'),forget=el('clear-files')
+ pick.disabled=busy
+ pick.onclick=()=>chooseDirectory()
+ refresh.hidden=!folder||!local
+ refresh.disabled=busy
+ refresh.onclick=()=>chooseDirectory(true)
+ forget.hidden=!folder&&!busy
+ forget.onclick=forgetSelection
+ for(const btn of view.querySelectorAll('[data-group]'))btn.onclick=()=>openLibrary(btn.dataset.group)
+ const search=el('file-search'),sub=el('subfolder'),type=el('file-type'),current=el('current-period')
+ if(legalIndex){
+   search.placeholder='Tìm theo tên hoặc số văn bản, ví dụ 41/2024'
+   search.setAttribute('aria-label','Tìm theo tên hoặc số văn bản')
+ }
+ search.value=library.query
+ sub.hidden=folderNames.length<2
+ for(const name of folderNames)sub.add(new Option(name,name))
+ sub.value=library.subfolder
+ type.hidden=!isFileMode
+ type.value=library.type
+ current.checked=library.current
+ current.parentElement.hidden=!isFileMode||!entries.some(d=>/(^|\/)\d{4}-\d{2}\//.test(d.path))
+ function change(key,value){
+   library[key]=value
+   library.limit=40
+   filterFiles()
+ }
+ search.oninput=()=>change('query',search.value)
+ sub.onchange=()=>change('subfolder',sub.value)
+ type.onchange=()=>change('type',type.value)
+ current.onchange=()=>change('current',current.checked)
+ el('file-more').onclick=()=>{library.limit+=40;filterFiles()}
+ filterFiles()
+}
+
 function pick(i){
  step=i;document.querySelectorAll('.step').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
  const [label,when,title,skill,intro,input,out,limit,prompt,kind]=flows[i]
@@ -730,8 +1123,10 @@ function pick(i){
 function goFlow(i){step=i;render(0);window.scrollTo(0,0)}
 function render(n){
  tab=n;el('manual').style.display='none'
+ el('page-intro').textContent=n===5?'Tìm hướng dẫn hoặc chọn một thư mục để xem danh sách tệp trên máy.':'Chọn tháng và công việc, rồi sao chép câu lệnh vào Codex.'
  clearTimeout(timer);el('toast').style.display='none'
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(n===Number(b.dataset.tab))))
+ if(n===5){showLibrary();return}
  if(n===4){showDirectory();return}
  if(n===0){
  view.innerHTML='<div class="layout"><aside><div class="menu" role="group" aria-label="Chọn công việc">'+flows.map(([k,t],i)=>'<button class="step" onclick="pick('+i+')"><span class="num">'+icon(workIcons[i])+'</span><span>'+k+'<small>'+t+'</small></span></button>').join('')+'</div><div class="under"><b>Mới bắt đầu?</b><br>Thư mục 2026-12 đã có sẵn. <button class="inline" onclick="render(1)">Xem nơi đặt file</button> hoặc chọn một việc bên trên. Bạn có thể bắt đầu ở bất kỳ bước nào.</div></aside><article id="detail" class="box" aria-live="polite"></article></div>';pick(step)
@@ -740,7 +1135,7 @@ function render(n){
  '<pre class="tree"><b>c&amp;b-work/</b>\n├── <b>01_Phap_luat/</b>\n│   ├── Lao_dong/\n│   ├── BHXH/\n│   └── Thue_TNCN/\n├── <b>02_BHXH/</b>\n│   └── <strong>'+period()+'/</strong>\n├── <b>03_Cong_Luong/</b>\n│   └── <strong>'+period()+'/</strong>\n│       ├── 01_Cham_cong/\n│       └── 02_Tinh_luong/\n└── <b>04_Tro_ly/</b></pre>'+
  '<div class="pair"><button class="btn" onclick="goFlow(1)">Lấy lệnh mở tháng</button><button class="smallbtn" onclick="copy(path()+\'/\',\'Đã sao chép đường dẫn tương đối\')">Sao chép đường dẫn</button></div>'+
  '<p class="note">Đường dẫn tính từ thư mục dự án c&amp;b-work. Tháng được tạo sẵn là 2026-12.</p></article>'+
- '<article class="box"><span class="pill">Cách sắp xếp</span><h2>Đặt file của bạn ở đâu?</h2><div class="guide">'+config.folders.concat([['04_Tro_ly/','Mỗi trợ lý có một thư mục hướng dẫn. Xem nhiệm vụ, phạm vi và yêu cầu mẫu trong mục Trợ lý.']]).map(([name,t])=>'<div><b><code>'+name+'</code></b><p class="desc">'+t+'</p></div>').join('')+'</div>'+
+ '<article class="box"><span class="pill">Cách sắp xếp</span><h2>Đặt file của bạn ở đâu?</h2><p class="note">Chọn tên thư mục để mở nhóm tương ứng trong Tài liệu.</p><div class="guide">'+config.folders.concat([['04_Tro_ly/','Mỗi trợ lý có một thư mục hướng dẫn. Xem nhiệm vụ, phạm vi và yêu cầu mẫu trong mục Trợ lý.']]).map(([name,t])=>'<div><button class="folder-target" data-folder="'+name.slice(0,-1)+'">'+icon('folder')+'<code>'+name+'</code>'+icon('right')+'</button><p class="desc">'+t+'</p></div>').join('')+'</div>'+
  '<div class="hint">Công, phép, ca và tăng ca để ở <b>01_Cham_cong</b>. Lương, thưởng, phụ cấp và đối soát để ở <b>02_Tinh_luong</b>.</div><p class="desc">Một file có cả công và lương? Giữ một bản trong thư mục lương có giới hạn quyền đọc. Chỉ định rõ sheet được phép dùng. Tránh chia sẻ cả thư mục tháng.</p><p style="margin-top:15px"><button class="inline" onclick="goFlow(0)">Xem cách nhận diện file</button> · <button class="inline" onclick="openDirectory()">Xem danh sách trợ lý</button></p></article></div>'
 
 
@@ -798,12 +1193,15 @@ function readGuide(key){
  guideTableHints()
 }
 document.addEventListener('click',e=>{
+ const folder=e.target.closest('button[data-folder]')
+ if(folder){openLibrary(folder.dataset.folder);return}
  const trigger=e.target.closest('button[data-open]')
  if(!trigger)return
  const key=trigger.dataset.open
- if(key==='home'||key==='roles'){
+ if(key==='home'||key==='roles'||key==='documents'){
    reader.close()
    if(key==='roles')openDirectory()
+   else if(key==='documents')openLibrary('01_Phap_luat')
    else{render(0);window.scrollTo(0,0)}
  }else readGuide(key)
 })
@@ -836,9 +1234,12 @@ for(const e of [month,year])e.addEventListener('change',updatePeriod)
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>render(Number(b.dataset.tab))))
 el('close').addEventListener('click',closeClip)
 window.addEventListener('resize',resizePrompt);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeClip()})
-tab=location.hash==='#tro-ly'?4:0
+tab=location.hash==='#tro-ly'?4:location.hash==='#tai-lieu'?5:0
 updatePeriod()
-window.addEventListener('hashchange',()=>{if(location.hash==='#tro-ly')openDirectory()})
+window.addEventListener('hashchange',()=>{
+ if(location.hash==='#tro-ly')openDirectory()
+ if(location.hash==='#tai-lieu')openLibrary('01_Phap_luat')
+})
 </script>
 </body>
 </html>

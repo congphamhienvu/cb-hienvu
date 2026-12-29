@@ -28,6 +28,16 @@ c&b-work/
 
 Các thư mục nghiệp vụ ban đầu trống. Đặt sổ BHXH dùng xuyên tháng ngay trong `02_BHXH` nếu có. Theo dõi hồ sơ đang mở bằng cùng mã cho đến khi có kết quả. Thư mục `01_Phap_luat/BHXH` dành cho văn bản quy định, còn `02_BHXH` dành cho hồ sơ nghiệp vụ.
 
+## Xem tài liệu
+
+Trong [Tài liệu](Bat_dau.html#tai-lieu), chọn **Pháp luật** để tìm theo tên hoặc số văn bản. **Mở PDF** dùng bản lưu trong `01_Phap_luat` trên máy. Nếu bạn vừa tải dự án từ GitHub hoặc đã di chuyển PDF, dùng **Nguồn Chính phủ** để đọc bản gốc trực tuyến.
+
+Để xem danh sách thực tế sau khi thêm tài liệu, bấm **Chọn thư mục** và chọn `01_Phap_luat` hoặc thư mục nghiệp vụ được phép xem. Trình duyệt có thể yêu cầu xác nhận cho cả thư mục con. Trang xử lý danh sách tại máy và không tải tệp lên mạng.
+
+- Tìm theo tên hoặc đường dẫn, có thể gõ tiếng Việt không dấu. Lọc theo loại tệp, thư mục con hoặc đúng tên tháng như `2026-12`.
+- Chọn **Trên máy** để xem toàn bộ tệp đã chọn. Tệp ẩn và tệp tạm của Excel được bỏ qua. Tên, đường dẫn tương đối, dung lượng và ngày sửa giúp phân biệt các bản cùng tên.
+- Dùng **Làm mới** sau khi thêm tệp. Một số trình duyệt cần chọn lại thư mục. **Bỏ chọn** hoặc tải lại trang để xóa danh sách khỏi phiên hiện tại. Tệp gốc vẫn ở nguyên trên máy.
+
 ## Danh sách trợ lý
 
 Mở [mục Trợ lý](Bat_dau.html#tro-ly) để xem nhiệm vụ, quy tắc và sao chép câu lệnh. Trong [04_Tro_ly](04_Tro_ly/), mỗi trợ lý có một thư mục riêng cùng cấp. Quản lý và điều phối là hai skill của phiên chính. Các trợ lý nghiệp vụ có cấu hình agent riêng. Bạn có thể giao việc bằng lời trong cùng cuộc trò chuyện.
@@ -54,7 +64,7 @@ Mở [mục Trợ lý](Bat_dau.html#tro-ly) để xem nhiệm vụ, quy tắc v�
 
 Khi bạn xác nhận xóa một trợ lý nghiệp vụ, công cụ chuyển cấu hình vào kho và gỡ khỏi danh sách đang dùng. Có thể yêu cầu khôi phục bằng tên. Tạm ngưng vẫn giữ hướng dẫn trong 04_Tro_ly. Lịch sử sửa lưu riêng trên máy, Git bỏ qua `.lich_su_tro_ly`. Các cấu hình và hướng dẫn có thể được đưa lên repo công khai. Đừng lưu hồ sơ hay tên nhân viên trong đó.
 
-Sau khi thay đổi, tải lại trang hướng dẫn. Mở phiên Codex mới nếu danh sách chưa được nạp lại. Trang HTML chỉ giúp soạn câu lệnh, mọi thao tác thay đổi thực hiện trong Codex.
+Sau khi thay đổi cấu hình, tải lại trang hướng dẫn. Mở phiên Codex mới nếu danh sách chưa được nạp lại.
 
 ## Nhịp làm việc
 
@@ -76,4 +86,4 @@ Chọn **Sổ tay**, **Quy tắc công ty** hoặc **Phiếu kỳ tùy chọn** 
 
 - Các biểu mẫu đều tùy chọn. Xem [mẫu cột Excel](.huong_dan/Mau_cot.md), [quy tắc công ty](.huong_dan/Mau_thiet_lap.md) và [phiếu kỳ](.huong_dan/Phieu_ky.md).
 - Cách chọn trợ lý có trong [hướng dẫn chung](AGENTS.md). [Quản lý trợ lý](.agents/skills/cb-quan-ly-agent/SKILL.md) cập nhật các hồ sơ trong 04_Tro_ly, bảng điều phối và giao diện từ cùng danh mục. Các cấu hình ở `.codex/agents` và các skill ở `.agents/skills`.
-- Trang HTML chỉ giúp xem hướng dẫn và sao chép câu lệnh. Trang không đọc file, tạo thư mục hay tự nộp hồ sơ. Hãy dán câu lệnh vào Codex để thực hiện.
+- Tab Tài liệu chỉ liệt kê thông tin tệp trong thư mục bạn chọn. Khi muốn phân tích file hoặc tạo thư mục, hãy gửi yêu cầu trong Codex.
