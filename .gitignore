@@ -10,6 +10,17 @@
 !/.agents/skills/*/SKILL.md
 !/.agents/skills/cb-dieu-phoi/scripts/
 !/.agents/skills/cb-dieu-phoi/scripts/tao_thang.py
+!/.agents/skills/cb-quan-ly-agent/danh_sach.json
+!/.agents/skills/cb-quan-ly-agent/scripts/
+!/.agents/skills/cb-quan-ly-agent/scripts/*.py
+!/.agents/skills/cb-quan-ly-agent/kho/
+!/.agents/skills/cb-quan-ly-agent/kho/cb-*/
+!/.agents/skills/cb-quan-ly-agent/kho/cb-*/quy_trinh.md
+!/.agents/skills/cb-quan-ly-agent/kho/cb-*/cau_hinh.toml
+!/04_Tro_ly/
+!/04_Tro_ly/cb-*/
+!/04_Tro_ly/cb-*/README.md
+/.lich_su_tro_ly/
 !/.codex/
 !/.codex/agents/
 !/.codex/agents/*.toml

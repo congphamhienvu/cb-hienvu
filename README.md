@@ -1,4 +1,4 @@
-# Trợ lý C&B · Bắt đầu với ba thư mục
+# Trợ lý C&B · Công lương và BHXH
 
 **Mở [Bat_dau.html](Bat_dau.html)** để chọn tháng, xem sơ đồ và lấy câu lệnh. Mở dự án `c&b-work` trong Codex để dùng các skill. Bạn có thể nói chuyện bình thường với trợ lý.
 
@@ -19,13 +19,42 @@ c&b-work/
 │   └── Thue_TNCN/
 ├── 02_BHXH/
 │   └── 2026-12/
-└── 03_Cong_Luong/
-    └── 2026-12/
-        ├── 01_Cham_cong/
-        └── 02_Tinh_luong/
+├── 03_Cong_Luong/
+│   └── 2026-12/
+│       ├── 01_Cham_cong/
+│       └── 02_Tinh_luong/
+└── 04_Tro_ly/
 ```
 
 Các thư mục nghiệp vụ ban đầu trống. Đặt sổ BHXH dùng xuyên tháng ngay trong `02_BHXH` nếu có. Theo dõi hồ sơ đang mở bằng cùng mã cho đến khi có kết quả. Thư mục `01_Phap_luat/BHXH` dành cho văn bản quy định, còn `02_BHXH` dành cho hồ sơ nghiệp vụ.
+
+## Danh sách trợ lý
+
+Mở [mục Trợ lý](Bat_dau.html#tro-ly) để xem nhiệm vụ, quy tắc và sao chép câu lệnh. Trong [04_Tro_ly](04_Tro_ly/), mỗi trợ lý có một thư mục riêng cùng cấp. Quản lý và điều phối là hai skill của phiên chính. Các trợ lý nghiệp vụ có cấu hình agent riêng. Bạn có thể giao việc bằng lời trong cùng cuộc trò chuyện.
+
+<!-- cb:tro-ly -->
+| Trợ lý | Trạng thái | Câu lệnh ví dụ |
+|---|---|---|
+| [Quản lý trợ lý](04_Tro_ly/cb-quan-ly-agent/README.md) | Đang dùng | Cho tôi xem các trợ lý đang có và những nhiệm vụ có thể bị trùng. |
+| [Điều phối](04_Tro_ly/cb-dieu-phoi/README.md) | Đang dùng | Tạo thư mục công lương và BHXH tháng 12/2026 giúp tôi, giữ nguyên các file đã có. |
+| [Tra cứu pháp luật](04_Tro_ly/cb-phap-ly/README.md) | Đang dùng | Tra quy định về đóng BHXH khi nghỉ không lương trong tháng 12/2026. Hãy hỏi tôi ngày phát sinh và dữ kiện còn thiếu trước khi kết luận. |
+| [Kiểm tra Excel](04_Tro_ly/cb-excel/README.md) | Đang dùng | Xem các file chấm công tháng 12/2026. Giải thích từng sheet, tìm cột sai kiểu và công thức bất thường. Chỉ báo cáo. |
+| [Chấm công](04_Tro_ly/cb-cham-cong/README.md) | Đang dùng | Tìm ca thiếu lượt ra, nghỉ trùng công và giờ tăng ca chưa được duyệt trong tháng 12/2026. |
+| [Bảo hiểm xã hội](04_Tro_ly/cb-bhxh/README.md) | Đang dùng | Rà hồ sơ BHXH còn mở đến tháng 12/2026, nêu hồ sơ cần bổ sung và việc ảnh hưởng đến lương. |
+| [Tính lương](04_Tro_ly/cb-tinh-luong/README.md) | Đang dùng | Rà đầu vào kỳ 12/2026. Chỉ lập bản lương nháp mới cho phần đủ căn cứ và báo rõ phần còn thiếu. |
+| [Đối soát lương](04_Tro_ly/cb-doi-soat/README.md) | Đang dùng | Đối soát lương tháng 12/2026 với nguồn đã duyệt và kỳ trước nếu có. Báo chênh lệch từng mã, kể cả các lỗi bù trừ. |
+<!-- /cb:tro-ly -->
+
+### Quản lý bằng tiếng Việt
+
+- “Tôi muốn thêm trợ lý thuế TNCN để tra cứu văn bản trong 01_Phap_luat/Thue_TNCN. Kiểm tra xem việc này đã có trợ lý phụ trách chưa.”
+- “Bổ sung quy tắc kiểm tra công thức bị thay bằng số cho trợ lý Excel.”
+- “Tạm ngưng trợ lý BHXH.” Khi cần dùng tiếp, nói “Bật lại trợ lý BHXH.”
+- “Cho tôi xem lịch sử sửa trợ lý Excel” hoặc “Khôi phục bản trước lần sửa gần nhất.”
+
+Khi bạn xác nhận xóa một trợ lý nghiệp vụ, công cụ chuyển cấu hình vào kho và gỡ khỏi danh sách đang dùng. Có thể yêu cầu khôi phục bằng tên. Tạm ngưng vẫn giữ hướng dẫn trong 04_Tro_ly. Lịch sử sửa lưu riêng trên máy, Git bỏ qua `.lich_su_tro_ly`. Các cấu hình và hướng dẫn có thể được đưa lên repo công khai. Đừng lưu hồ sơ hay tên nhân viên trong đó.
+
+Sau khi thay đổi, tải lại trang hướng dẫn. Mở phiên Codex mới nếu danh sách chưa được nạp lại. Trang HTML chỉ giúp soạn câu lệnh, mọi thao tác thay đổi thực hiện trong Codex.
 
 ## Nhịp làm việc
 
@@ -44,5 +73,5 @@ Không dùng tiền lương thật trước khi xác minh quyền xử lý và t
 ## Khi cần xem thêm
 
 - Các biểu mẫu đều tùy chọn. Xem [mẫu cột Excel](.huong_dan/Mau_cot.md), [quy tắc công ty](.huong_dan/Mau_thiet_lap.md) và [phiếu kỳ](.huong_dan/Phieu_ky.md).
-- Trợ lý dùng [hướng dẫn chung](AGENTS.md), [điều phối](.agents/skills/cb-dieu-phoi/SKILL.md) và sáu chuyên môn. Các cấu hình ở `.codex/agents`. Các skill ở `.agents/skills`. Nếu giao diện chưa nạp thay đổi, mở lại c&b-work trong phiên mới hoặc yêu cầu Codex đọc AGENTS.md.
+- Cách chọn trợ lý có trong [hướng dẫn chung](AGENTS.md). [Quản lý trợ lý](.agents/skills/cb-quan-ly-agent/SKILL.md) cập nhật các hồ sơ trong 04_Tro_ly, bảng điều phối và giao diện từ cùng danh mục. Các cấu hình ở `.codex/agents` và các skill ở `.agents/skills`.
 - Trang HTML chỉ giúp xem hướng dẫn và sao chép câu lệnh. Trang không đọc file, tạo thư mục hay tự nộp hồ sơ. Hãy dán câu lệnh vào Codex để thực hiện.

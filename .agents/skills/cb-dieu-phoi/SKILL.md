@@ -7,6 +7,10 @@ description: "Dùng khi cần mở tháng mới, chuẩn bị thư mục công l
 
 Đọc AGENTS.md. Với yêu cầu đơn lẻ, chọn đúng skill trong bảng ở đó. Với bài thử, chỉ xử lý dữ liệu giả trong `.huong_dan/Thu_bang_du_lieu_gia.md`. Không tự chạy cả kỳ.
 
+## Danh sách trợ lý
+
+Đọc lại bảng trợ lý đang hoạt động trong AGENTS.md và quy tắc tại `04_Tro_ly/<mã>/README.md`. Dùng bảng này cho cả trợ lý mới và các bước bên dưới. Nếu một vai trò đã ngưng hoặc lưu trữ, bỏ qua việc gọi vai trò đó, nêu phần cần xử lý và tiếp tục phần độc lập. Khi người dùng yêu cầu thêm, sửa, liệt kê, tạm ngưng, xóa hoặc khôi phục trợ lý, dùng `cb-quan-ly-agent` và không truy cập dữ liệu nghiệp vụ.
+
 ## Tạo tháng theo yêu cầu
 
 1. Nhận dạng tháng và năm, ví dụ 1/2027 thành 2027-01. Nếu thiếu mốc mà không suy ra được từ yêu cầu, hỏi lại. Dùng tên thư mục YYYY-MM trực tiếp dưới 03_Cong_Luong hoặc 02_BHXH.

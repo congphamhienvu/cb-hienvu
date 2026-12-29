@@ -112,6 +112,21 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0}
 @media(max-width:900px){.tree{font-size:13px}.under{display:none}}
 @media(max-width:720px){.intro{padding:11px 0}.box{padding:15px}.period>span{display:none}.period select{font-size:13px;padding:6px}.tree{font-size:12px;padding:12px 7px}.route{padding:10px}.brand{gap:5px}.brand b{font-size:9px}nav{gap:14px;margin-bottom:14px}.step{padding:9px 6px}.menu{gap:4px}.top{padding-bottom:4px}.row{gap:7px}.step[aria-pressed=true] .num{background:#cdf1db}.btn{font-size:13px}}
 @media(max-width:380px){.step{font-size:12px}.tree{font-size:11px}.step .num{width:21px;height:21px;font-size:10px}nav{gap:10px}}
+.dirbar{padding-bottom:17px;color:var(--ink2)}
+.dirbar b,.dirbar code{color:var(--ink)}
+.role{padding:12px 14px;min-height:55px}
+.role-pause{font-size:12px;color:#865400}
+.step[aria-pressed=true] .role-pause{color:#ffdaa5}
+.pill.paused{color:#805415;background:#fff3dd}
+.actionrow{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;background:#edf5f1;border-radius:10px;padding:12px 14px}
+.actionrow label{font-size:14px;font-weight:650}
+.actionrow select{max-width:100%;padding:8px;color:var(--ink);font:inherit;font-size:14px;border-radius:8px;border:1px solid #aac4b6;background:white}
+#role-card{overflow-wrap:anywhere}
+#role-card .extra{margin-top:18px;border-top:1px solid var(--border);padding-top:13px;font-size:13px}
+#role-card .check{margin-bottom:12px}
+#storage details{margin-top:18px}
+@media(max-width:720px){.role{min-height:48px;padding:6px 7px}.actionrow select{width:100%}.dirbar{font-size:14px}nav{justify-content:space-between;gap:6px}nav button{font-size:12px}.dirbar .smallbtn{padding:6px 11px}.dirbar p{max-width:62%}}
+@media(max-width:365px){nav button{font-size:11px}.dirbar p{max-width:100%}.role{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -123,7 +138,7 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0}
 </div>
 <div class="intro"><div><h1>Trợ lý công lương &amp; BHXH</h1><p>Chọn tháng và công việc, rồi sao chép câu lệnh vào Codex.</p></div>
 <button class="try" id="try">Thử với dữ liệu giả <span aria-hidden="true">↗</span></button></div>
-<nav aria-label="Nội dung"><button data-tab="0">Quy trình</button><button data-tab="1">Thư mục</button><button data-tab="2">Mẫu cột</button><button data-tab="3">Bài thử</button></nav>
+<nav aria-label="Nội dung"><button data-tab="0">Quy trình</button><button data-tab="1">Thư mục</button><button data-tab="4">Trợ lý</button><button data-tab="2">Mẫu cột</button><button data-tab="3">Bài thử</button></nav>
 </header>
 <main id="view"><noscript>Bật JavaScript để chọn kỳ hoặc xem README.md để đọc hướng dẫn.</noscript></main>
 <footer class="bar">
@@ -133,6 +148,84 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="manual" role="dialog" aria-label="Sao chép thủ công"><div class="row"><b>Nhấn ⌘C hoặc Ctrl+C để sao chép</b><button class="smallbtn" id="close">Đóng</button></div><textarea rows="4" readonly id="clip" aria-label="Nội dung cần sao chép"></textarea></div>
+<!-- cb:tro-ly -->
+<script type="application/json" id="assistants">
+[
+  {
+    "id": "cb-quan-ly-agent",
+    "title": "Quản lý trợ lý",
+    "task": "Quản lý trợ lý C&B khi người dùng muốn xem danh sách, tạo, sửa, tạm ngưng, bật lại, xóa, khôi phục, quay về phiên bản cũ hoặc kiểm tra trùng nhiệm vụ giữa các agent.",
+    "scope": "Cấu hình trợ lý và hướng dẫn sử dụng trong dự án.",
+    "rule": "Kiểm tra nhiệm vụ trùng trước khi tạo. Chỉ lưu trữ sau khi bạn xác nhận xóa. Không đụng đến hồ sơ nhân viên.",
+    "example": "Cho tôi xem các trợ lý đang có và những nhiệm vụ có thể bị trùng.",
+    "status": "active"
+  },
+  {
+    "id": "cb-dieu-phoi",
+    "title": "Điều phối",
+    "task": "Dùng khi cần mở tháng mới, chuẩn bị thư mục công lương hoặc BHXH, hỏi tiến độ, chạy thử hay phối hợp nhiều việc C&B bằng tiếng Việt. Không cần tên file theo mẫu.",
+    "scope": "Tháng và các bước công việc bạn chọn.",
+    "rule": "Chỉ tạo thư mục còn thiếu. Giữ nguyên dữ liệu cũ và nêu rõ các bước cần bạn xác nhận.",
+    "example": "Tạo thư mục công lương và BHXH tháng {V} giúp tôi, giữ nguyên các file đã có.",
+    "status": "active"
+  },
+  {
+    "id": "cb-phap-ly",
+    "title": "Tra cứu pháp luật",
+    "task": "Tra cứu quy định pháp luật lao động, BHXH và thuế TNCN theo ngày, đối tượng và câu hỏi cụ thể. Trích dẫn căn cứ và giới hạn nguồn.",
+    "scope": "Văn bản trong 01_Phap_luat và tình huống đã bỏ thông tin nhận dạng.",
+    "rule": "Dẫn đúng điều khoản và hiệu lực tại ngày phát sinh. Báo rõ căn cứ chưa xác minh trước khi áp dụng.",
+    "example": "Tra quy định về đóng BHXH khi nghỉ không lương trong tháng {V}. Hãy hỏi tôi ngày phát sinh và dữ kiện còn thiếu trước khi kết luận.",
+    "status": "active"
+  },
+  {
+    "id": "cb-excel",
+    "title": "Kiểm tra Excel",
+    "task": "Nhận diện file Excel chấm công, lương hoặc BHXH của công ty, kiểm tra công thức, xác nhận cách đọc và ghi nhớ quy ước. Dùng cho mọi tên file, số sheet và cấu trúc cột.",
+    "scope": "Tệp, sheet và vùng dữ liệu bạn cho phép.",
+    "rule": "Giữ nguyên tên, công thức và file gốc. Xác định khóa, đơn vị và các dòng bị lặp trước khi ghép.",
+    "example": "Xem các file chấm công tháng {V}. Giải thích từng sheet, tìm cột sai kiểu và công thức bất thường. Chỉ báo cáo.",
+    "status": "active"
+  },
+  {
+    "id": "cb-cham-cong",
+    "title": "Chấm công",
+    "task": "Tổng hợp hoặc kiểm tra chấm công, lịch ca, phép và tăng ca từ file thực tế của tháng. Hỗ trợ cả bảng ngày dạng ngang và nhật ký theo dòng.",
+    "scope": "Dữ liệu ca, công, phép và tăng ca ở 01_Cham_cong của tháng đã chọn.",
+    "rule": "Tách giờ tăng ca đã duyệt và chờ duyệt. Giữ riêng ca thiếu lượt chấm để quản lý xác nhận.",
+    "example": "Tìm ca thiếu lượt ra, nghỉ trùng công và giờ tăng ca chưa được duyệt trong tháng {V}.",
+    "status": "active"
+  },
+  {
+    "id": "cb-bhxh",
+    "title": "Bảo hiểm xã hội",
+    "task": "Theo dõi hồ sơ BHXH tăng, giảm và điều chỉnh, kể cả hồ sơ còn mở từ tháng trước. Dùng sổ thực tế và thư mục bảo hiểm theo tháng.",
+    "scope": "Sổ theo dõi chung và hồ sơ được phép đọc trong 02_BHXH.",
+    "rule": "Giữ mã hồ sơ qua các tháng, đối chiếu bằng chứng và tách việc cần xác nhận cho lương. Không tự khai nộp.",
+    "example": "Rà hồ sơ BHXH còn mở đến tháng {V}, nêu hồ sơ cần bổ sung và việc ảnh hưởng đến lương.",
+    "status": "active"
+  },
+  {
+    "id": "cb-tinh-luong",
+    "title": "Tính lương",
+    "task": "Tính lương nháp theo kỳ từ công được duyệt, file lương và công thức thật của công ty. Dùng đúng phiên bản xác nhận cho kỳ.",
+    "scope": "Công đã duyệt, dữ liệu bảo hiểm được xác nhận và nguồn lương trong 02_Tinh_luong.",
+    "rule": "Chỉ tính bản nháp theo quy tắc có hiệu lực. Giữ riêng phần chưa đủ căn cứ và không phát lệnh chi.",
+    "example": "Rà đầu vào kỳ {V}. Chỉ lập bản lương nháp mới cho phần đủ căn cứ và báo rõ phần còn thiếu.",
+    "status": "active"
+  },
+  {
+    "id": "cb-doi-soat",
+    "title": "Đối soát lương",
+    "task": "So sánh tháng lương, đối chiếu công với lương, kiểm tra chênh lệch theo mã và khoản. Không tự tính lại bảng chính khi chỉ được yêu cầu so sánh.",
+    "scope": "Bản nháp, nguồn được duyệt và các kỳ bạn yêu cầu đối chiếu.",
+    "rule": "Kiểm tra từng người và từng khoản trước khi cộng tổng. Báo cả sai lệch bù trừ, giữ nguyên bản nháp.",
+    "example": "Đối soát lương tháng {V} với nguồn đã duyệt và kỳ trước nếu có. Báo chênh lệch từng mã, kể cả các lỗi bù trừ.",
+    "status": "active"
+  }
+]
+</script>
+<!-- /cb:tro-ly -->
 <script>
 "use strict";
 const config={"tables":[["Nguồn kỳ lương","02_Tinh_luong · một dòng cho mỗi phiên bản tệp","Kỳ|Mã nguồn|Tên tệp|Phiên bản|Sheet|Ngày chốt dữ liệu|Số dòng chi tiết|Số mã nhân viên|Tổng kiểm tra|Đơn vị|Người gửi|Tình trạng|Đường dẫn"],["Ngoại lệ","02_Tinh_luong · một dòng cho mỗi vấn đề","Mã lỗi|Kỳ|Mã NV giả|Bước|Tệp và phiên bản|Sheet và dòng|Mô tả|Ảnh hưởng|Trạng thái|Người xử lý|Hạn nội bộ|Cách giải quyết|Bằng chứng|Bước chạy lại"],["Phê duyệt","02_Tinh_luong · một dòng cho mỗi quyết định","Kỳ|Phạm vi|Bước|Tên tệp|Phiên bản|Trạng thái|Người duyệt|Ngày giờ duyệt|Bằng chứng|Bản thay thế|Ghi chú"],["Văn bản pháp luật","01_Phap_luat · một dòng cho mỗi quy định và giai đoạn hiệu lực","Mã quy định|Chủ đề|Số ký hiệu|Cơ quan|Điều khoản điểm|Đối tượng|Ban hành|Hiệu lực từ|Hiệu lực đến|Sửa đổi hoặc thay thế|Chuyển tiếp|Tệp và trang|URL chính thức|Kiểm tra ngày|Tình trạng xác minh"],["Biến động BHXH","02_BHXH · một dòng cho mỗi sự kiện, giữ cùng mã qua các tháng","Mã hồ sơ|Mã NV giả|Nghiệp vụ|Loại BH|Ngày phát sinh|Ngày hiệu lực|Hồ sơ thiếu|Căn cứ hạn|Hạn đã xác minh|Người xử lý|Trạng thái|Ngày nộp|Mã biên nhận|Ngày kết quả|Kết quả|Kỳ ảnh hưởng|Xác nhận xử lý lương|Nguồn"],["Công theo ca","01_Cham_cong · một dòng cho mỗi ca, thời gian ra vào gồm ngày và giờ","Kỳ|Mã NV giả|Ngày quy ca|Mã ca|Vào thực tế|Ra thực tế|Phút nghỉ|Giờ thường|Giờ đêm trong tổng giờ|Mã nghỉ|OT duyệt theo loại|OT chờ duyệt|Mã ngoại lệ|Chứng từ|Nguồn|Phiên bản"],["Đối soát lương","02_Tinh_luong · một dòng cho mỗi người và mã khoản, chỉ lưu trong vùng hạn chế","Kỳ|Mã NV giả|Mã khoản|Đơn vị|Tính lại từ nguồn|Bảng nháp|Chênh nháp trừ tính lại|Kỳ trước|Chênh so kỳ trước|Giải trình|Người xử lý|Tình trạng|Tệp và phiên bản|Bằng chứng"]],"flows":[["Xem file của tôi","Lần đầu sử dụng","Nhận diện file Excel của bạn","cb-excel","Giữ nguyên tên file, tên sheet và công thức. Bạn có thể dùng một file nhiều sheet hoặc nhiều file theo phòng ban.","Đặt file chấm công vào thư mục công và file lương vào thư mục lương. Chỉ dùng dữ liệu được phép xử lý.","Bảng mô tả từng file, vai trò của sheet, cột mã, đơn vị và những chỗ cần bạn xác nhận.","Nếu cùng một file chứa cả công và lương, đặt trong thư mục lương và chỉ rõ sheet được phép đọc.","Hãy xem các file Excel tôi đã cho phép trong {D}/01_Cham_cong và {D}/02_Tinh_luong. Cho tôi biết mỗi file, sheet dùng để làm gì, kỳ dữ liệu, khóa ghép, đơn vị và các bảng có thể trùng nhau. Hỏi gộp các điểm cần xác nhận. Chỉ báo cáo, chưa tính hoặc sửa file.","both"],["Mở tháng mới","Mỗi tháng một lần","Tạo hai thư mục công và lương","cb-dieu-phoi","Chọn tháng ở đầu trang. Codex sẽ tạo phần còn thiếu khi bạn dán và gửi câu lệnh. Bạn cũng có thể tự tạo thư mục trong Finder.","Tháng cần mở. Không cần lấy file lương cũ để tạo thư mục mới.","Hai thư mục 01_Cham_cong và 02_Tinh_luong nằm cạnh nhau trong cùng một tháng.","Tháng đã có sẽ được giữ nguyên. Nếu cần lưu chứng từ BHXH theo tháng, chọn thêm tùy chọn bên dưới.","Tạo thư mục công lương tháng {V} tại {D} gồm 01_Cham_cong và 02_Tinh_luong. Chỉ tạo thư mục còn thiếu. Không sao chép dữ liệu cũ và không tạo file Excel mẫu.","both"],["Tổng hợp công","Cuối kỳ công","Rà công, nghỉ phép và tăng ca","cb-cham-cong","Trợ lý đối chiếu những gì có trong file thực tế. Bạn có thể chỉ yêu cầu tìm người quên chấm công trước khi tổng hợp công.","Dữ liệu công được phép đọc. Nếu có, dùng lịch ca, đơn nghỉ, quy tắc và xác nhận làm thêm của công ty.","Công theo mã, các lượt thiếu, ca trùng, giờ làm thêm đã duyệt và đang chờ.","Xác nhận ngoại lệ và đúng phiên bản bảng công trước khi tính lương.","Tổng hợp công tháng {V} từ {D}/01_Cham_cong theo quy tắc đã xác nhận. Tách ca trùng, thiếu giờ vào ra, nghỉ trùng công và giờ tăng ca chưa duyệt. Nếu đủ dữ liệu, tạo bản chờ duyệt mới tại cùng thư mục. Giữ nguyên file nguồn.","cong"],["Tính lương nháp","Khi đã duyệt công","Lập bản lương để kiểm tra","cb-tinh-luong","Dùng mẫu và công thức đã duyệt của công ty. Mỗi phiên bản bảng lương phải truy được về đúng bảng công và dữ liệu sử dụng.","Bảng công đã duyệt, thông tin lương, khoản phát sinh, dữ liệu bảo hiểm và quy tắc có hiệu lực.","Bản nháp mới trong thư mục lương. Những trường hợp thiếu dữ liệu được liệt kê riêng.","Chưa đủ căn cứ thì giữ lại phần chưa tính. Không lấy mặc định từ tháng trước.","Tính lương nháp tháng {V} trong {D}. Dùng công đã duyệt, phần BHXH đã xác nhận và công thức công ty áp dụng cho kỳ này. Báo các điểm còn thiếu. Nếu đủ căn cứ, lưu bản mới trong 02_Tinh_luong. Không sửa file gốc hoặc thực hiện thanh toán.","luong"],["Đối soát lương","Trước khi trình","Tìm chênh lệch theo người và khoản","cb-doi-soat","Kiểm cả chênh lệch từng người và tổng quỹ lương. Hai sai lệch trái dấu có thể triệt tiêu khi cộng tổng.","Bản lương nháp, nguồn đã duyệt và bản lương kỳ trước nếu có.","Danh sách chênh lệch có căn cứ, lý do và các mục cần người lập kiểm tra lại.","Nếu thiếu kỳ trước, vẫn có thể kiểm với nguồn trong kỳ và ghi rõ giới hạn.","Đối soát bảng lương tháng {V} trong {D}/02_Tinh_luong với công và nguồn đã duyệt. So với bản đã chốt trong {P}/02_Tinh_luong nếu có. Kiểm chênh lệch từng người, từng khoản, cả các lỗi bù trừ. Không sửa bảng lương.","compare"],["Trình duyệt","Kết thúc tháng","Rà lại trước khi chốt","cb-dieu-phoi","Người được phân quyền duyệt chi và bảo vệ bản cuối. Giữ lịch sử, tách riêng điều chỉnh nếu có kết quả muộn.","Bản chính xác cần duyệt, kết quả đối soát và các xác nhận theo quy trình công ty.","Danh sách việc đã xong, còn chờ và phiên bản cần trình.","Chỉ chia sẻ đúng phạm vi đã được phép. Khi chuyển công cho bộ phận khác, kiểm tra cả sheet ẩn và liên kết có chứa lương.","Kiểm tra kỳ {V} tại {D}. Tóm tắt bản công, lương, kết quả đối soát, xác nhận còn thiếu và việc chuyển sang tháng sau. Chỉ báo cáo, không tự duyệt, gửi file hoặc chuyển tiền.","luong"],["Theo dõi BHXH","Hằng ngày","Theo hồ sơ xuyên tháng","cb-bhxh","Đặt sổ chung đang dùng ngay dưới 02_BHXH. Chứng từ phát sinh để trong thư mục tháng. Hồ sơ chưa xong tiếp tục dùng mã cũ.","Sổ sự kiện nếu có, chứng từ tháng này và biến động được phép xem.","Hồ sơ cần bổ sung, tình trạng xử lý, hạn có căn cứ và ảnh hưởng đến lương.","Không cần tạo sổ theo tên mẫu. Chỉ ghi đã nộp hoặc đã có kết quả khi có chứng cứ.","Rà soát hồ sơ tháng {V} trong 02_BHXH/{M} và các hồ sơ còn mở ở sổ chung trong 02_BHXH nếu có. Nêu việc cần bổ sung, hạn có căn cứ, nội dung cần xác nhận cho lương. Không tự cập nhật hồ sơ gốc hoặc khai nộp.","bhxh"],["Tra pháp luật","Khi có vướng mắc","Tra quy định theo ngày phát sinh","cb-phap-ly","Lưu văn bản theo chủ đề. Tách quy định pháp luật và chính sách của doanh nghiệp. Tình huống tra cứu chỉ cần các dữ kiện đã bỏ định danh.","Câu hỏi cụ thể, ngày phát sinh, đối tượng và văn bản liên quan.","Trích dẫn điều, khoản, trang, mốc hiệu lực và điểm chưa đủ căn cứ.","Thay thông tin trong ngoặc vuông trước khi gửi. Không đưa tên hoặc mã số cá nhân vào câu hỏi.","Tra trong 01_Phap_luat giúp tôi về [tình huống đã bỏ định danh] phát sinh ngày [ngày cụ thể] thuộc tháng {V}. Nêu văn bản, điều khoản, hiệu lực, sửa đổi và phần chưa xác minh. Không tự sửa quy tắc công ty.","law"]],"sheets":["Nguon","Ngoai_le","Duyet","Van_ban","Ho_so_BH","Cong_ca","Doi_soat"],"folders":[["01_Phap_luat/","Nơi lưu văn bản gốc. Chọn nhóm Lao_dong, BHXH hoặc Thue_TNCN theo chủ đề."],["02_BHXH/","Giữ sổ theo dõi chung ở đây. Hồ sơ và kết quả từng tháng có thể lưu trong thư mục riêng."],["03_Cong_Luong/","Mỗi tháng một thư mục. Tách file công và lương để dễ tìm và giới hạn người được xem lương."]],"demo":"Hãy làm ba bài trong .huong_dan/Thu_bang_du_lieu_gia.md. Chỉ dùng dữ liệu giả. Nêu ngoại lệ trong bảng công, cách xử lý hồ sơ BHXH còn mở, chênh lệch từng người và cách nhận diện file đã thay đổi. Tính trước khi so với đáp án. Không sửa file.","remember":"Hãy lưu cách đọc file tôi vừa xác nhận vào 03_Cong_Luong/Quy_uoc.md để dùng cho tháng sau. Chỉ ghi đặc điểm cấu trúc, khóa, đơn vị, quy tắc chống trùng và phạm vi áp dụng. Không lưu thông tin nhân viên hay số tiền. Khi mẫu thay đổi, hãy báo tôi phần cần xác nhận lại."};
@@ -178,9 +271,79 @@ function refreshOptions(){
  el("way").innerHTML=route(step===0?mode:flows[step][9])
  resizePrompt()
 }
+const assistants=JSON.parse(el('assistants').textContent)
+const roles=assistants.filter(a=>a.status!=='archived')
+const manager='cb-quan-ly-agent'
+const states={active:'Đang dùng',paused:'Tạm ngưng',archived:'Đã lưu trữ'}
+const getRole=id=>assistants.find(a=>a.id===id)
+const isSystem=id=>[manager,'cb-dieu-phoi'].includes(id)
+let selectedRole=manager,selectedAction='example'
+
+function commandsFor(a){
+ const commands=[]
+ if(a.status==='active')commands.push(['example',a.id===manager?'Xem danh sách và kiểm tra trùng':'Giao việc',fill(a.example)])
+ if(a.id===manager){
+   commands.push(['new','Thêm trợ lý','Tôi muốn tạo trợ lý [tên] phụ trách [nhiệm vụ], chỉ dùng [nguồn được phép]. Kiểm tra nhiệm vụ trùng và đề xuất quy tắc, đầu ra trước khi tạo.'])
+   commands.push(['audit','Kiểm tra cấu hình','Kiểm tra các trợ lý trong dự án. Báo nhiệm vụ có thể trùng, cấu hình thiếu và hướng dẫn chưa đồng bộ. Chỉ báo cáo.'])
+   commands.push(['archived','Tìm trợ lý đã lưu trữ','Cho tôi xem các trợ lý đang tạm ngưng hoặc đã lưu trữ và cách khôi phục từng trợ lý. Chưa thay đổi cấu hình.'])
+ }else if(!isSystem(a.id)){
+   if(a.status==='active'){
+     commands.push(['edit','Sửa nhiệm vụ','Cập nhật trợ lý '+a.id+' theo yêu cầu sau [điều cần sửa]. Giữ lại phiên bản cũ và kiểm tra đồng bộ sau khi sửa.'])
+     commands.push(['history','Lịch sử chỉnh sửa','Cho tôi xem các phiên bản cũ của '+a.id+' trên máy và cách khôi phục. Chưa thay đổi cấu hình.'])
+     commands.push(['pause','Tạm ngưng','Tạm ngưng trợ lý '+a.id+'. Giữ lại hướng dẫn để tôi có thể bật lại khi cần.'])
+   }else{
+     commands.push(['restore','Bật lại trợ lý','Bật lại trợ lý '+a.id+' và kiểm tra xem có thể nhận việc được chưa.'])
+   }
+   commands.push(['delete','Yêu cầu xóa','Tôi muốn xóa trợ lý '+a.id+'. Hãy nêu ảnh hưởng và chờ tôi xác nhận trước khi chuyển vào kho lưu trữ. Giữ nguyên dữ liệu nghiệp vụ.'])
+ }
+ return commands
+}
+
+function showRole(id,action){
+ const a=getRole(id)
+ if(!a||a.status==='archived')return
+ selectedRole=id
+ document.querySelectorAll('.role').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.role===id)))
+ const options=commandsFor(a)
+ const choice=options.find(x=>x[0]===action)||options[0]
+ selectedAction=choice[0]
+ const type=isSystem(id)?'Skill trong phiên chính':'Trợ lý nghiệp vụ'
+ const guard=a.status==='paused'?'<div class="check">Trợ lý này đang tạm ngưng. Bạn có thể lấy lệnh bật lại bên dưới.</div>':''
+ const editor='<div class="actionrow"><label for="role-action">Bạn muốn làm gì?</label><select id="role-action">'+options.map(([key,name])=>'<option value="'+key+'" '+(selectedAction===key?'selected':'')+'>'+name+'</option>').join('')+'</select></div>'
+ const hint=choice[2].includes('[')?'<p class="note">Thay các phần trong ngoặc vuông trước khi gửi. Không đưa hồ sơ thật vào cấu hình.</p>':''
+ el('role-card').innerHTML='<div class="row"><span class="pill '+a.status+'">'+states[a.status]+'</span><span class="tag">'+type+'</span></div>'+
+ '<h2>'+esc(a.title)+'</h2><p class="desc">'+esc(a.task)+'</p><div class="io"><div><b class="title">Phạm vi dữ liệu</b>'+esc(a.scope)+'</div><div><b class="title">Quy tắc làm việc</b>'+esc(a.rule)+'</div></div>'+
+ guard+editor+hint+promptBox(choice[2])+
+ '<div class="extra row"><a href="04_Tro_ly/'+a.id+'/README.md">Xem hướng dẫn của trợ lý</a><code>'+a.id+'</code></div>'
+ el('role-action').onchange=e=>{showRole(id,e.target.value);el('role-action').focus({preventScroll:true})}
+ resizePrompt()
+}
+
+function showDirectory(){
+ const archived=assistants.filter(a=>a.status==='archived')
+ const menu=roles.map((a,i)=>'<button class="step role" data-role="'+a.id+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span>'+esc(a.title)+(a.status==='paused'?'<br><span class="role-pause">Tạm ngưng</span>':'')+'</span></button>').join('')
+ view.innerHTML='<div class="row dirbar"><p><b>'+roles.length+' trợ lý</b> trong <code>04_Tro_ly</code> · Chọn một mục để xem cách giao việc.</p><button class="smallbtn" id="add-role">＋ Thêm trợ lý</button></div>'+
+ '<div class="layout"><aside><div class="menu" role="group" aria-label="Danh sách trợ lý">'+menu+'</div>'+
+ '<div class="under"><b>Quản lý bằng lời</b><br>Chọn trợ lý, rồi chọn việc muốn làm. Bạn có thể sửa câu lệnh trong Codex trước khi gửi.</div></aside>'+
+ '<article id="role-card" class="box" aria-live="polite"></article></div><div id="storage"></div>'
+ document.querySelectorAll('.role').forEach(b=>b.onclick=()=>showRole(b.dataset.role))
+ el('add-role').onclick=()=>{showRole(manager,'new');el('role-action').focus()}
+ if(archived.length){
+   el('storage').innerHTML='<details class="box extra"><summary>Trợ lý đã lưu trữ ('+archived.length+')</summary>'+archived.map((a,i)=>'<div class="row pair">'+esc(a.title)+'<button class="smallbtn restore" data-index="'+i+'">Sao chép lệnh khôi phục</button></div>').join('')+'</details>'
+   document.querySelectorAll('.restore').forEach(b=>b.onclick=()=>copy('Khôi phục trợ lý '+archived[b.dataset.index].id+' từ kho lưu trữ và kiểm tra cấu hình.','Đã sao chép lệnh khôi phục'))
+ }
+ showRole(selectedRole,selectedAction)
+}
+function openDirectory(){selectedRole=manager;selectedAction='example';render(4);window.scrollTo(0,0)}
+
 function pick(i){
  step=i;document.querySelectorAll('.step').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
  const [label,when,title,skill,intro,input,out,limit,prompt,kind]=flows[i]
+ if(getRole(skill)?.status!=='active'){
+   const state=getRole(skill)?.status
+   el('detail').innerHTML='<span class="pill paused">'+(states[state]||'Chưa cấu hình')+'</span><h2>'+title+'</h2><p class="desc">Trợ lý cho bước này hiện không hoạt động. Bạn có thể xem danh sách và lấy lệnh khôi phục.</p><p class="pair"><button class="btn" onclick="openDirectory()">Xem trợ lý</button></p>'
+   return
+ }
  const choices=i===1?'<div id="op"><input type="checkbox" id="bh" '+(addBH?'checked':'')+'><label for="bh">Tạo thêm thư mục BHXH cùng tháng</label></div>':i===0?'<label class="period" style="margin-top:14px;flex-wrap:wrap">Phạm vi đọc <select id="scope"><option value="both">Cả công và lương</option><option value="cong">Chỉ chấm công</option><option value="luong">Chỉ tính lương</option></select></label>':''
  el('detail').innerHTML='<div class="row"><span class="pill">'+when+'</span><span class="tag">Tháng '+month.value+'/'+year.value+'</span></div>'+
  '<h2>'+title+'</h2><p class="desc">'+intro+'</p>'+choices+'<div id="way">'+route(i===0?mode:kind)+'</div><div class="io"><div><b class="title">Bạn chuẩn bị</b>'+input+'</div><div><b class="title">Kết quả cần nhận</b>'+out+'</div></div>'+
@@ -193,16 +356,18 @@ function pick(i){
 function goFlow(i){step=i;render(0);window.scrollTo(0,0)}
 function render(n){
  tab=n;el('manual').style.display='none'
- document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
+ clearTimeout(timer);el('toast').style.display='none'
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(n===Number(b.dataset.tab))))
+ if(n===4){showDirectory();return}
  if(n===0){
  view.innerHTML='<div class="layout"><aside><div class="menu" role="group" aria-label="Chọn công việc">'+flows.map(([k,t],i)=>'<button class="step" onclick="pick('+i+')"><span class="num">0'+(i+1)+'</span><span>'+k+'<small>'+t+'</small></span></button>').join('')+'</div><div class="under"><b>Mới bắt đầu?</b><br>Thư mục 2026-12 đã có sẵn. <button class="inline" onclick="render(1)">Xem nơi đặt file</button> hoặc chọn một việc bên trên. Bạn không cần làm đủ 8 mục.</div></aside><article id="detail" class="box" aria-live="polite"></article></div>';pick(step)
  }else if(n===1){
- view.innerHTML='<div class="two"><article class="box"><span class="pill">Sơ đồ theo tháng đã chọn</span><h2>Ba thư mục làm việc</h2><p class="desc">Đường dẫn gợi ý cho tháng đã chọn. Trang này không kiểm tra hoặc tạo thư mục trên máy.</p>'+
- '<pre class="tree"><b>c&amp;b-work/</b>\n├── <b>01_Phap_luat/</b>\n│   ├── Lao_dong/\n│   ├── BHXH/\n│   └── Thue_TNCN/\n├── <b>02_BHXH/</b>\n│   └── <strong>'+period()+'/</strong>\n└── <b>03_Cong_Luong/</b>\n    └── <strong>'+period()+'/</strong>\n        ├── 01_Cham_cong/\n        └── 02_Tinh_luong/</pre>'+
+ view.innerHTML='<div class="two"><article class="box"><span class="pill">Sơ đồ theo tháng đã chọn</span><h2>Bốn thư mục của bạn</h2><p class="desc">Đường dẫn gợi ý cho tháng đã chọn. Trang này không kiểm tra hoặc tạo thư mục trên máy.</p>'+
+ '<pre class="tree"><b>c&amp;b-work/</b>\n├── <b>01_Phap_luat/</b>\n│   ├── Lao_dong/\n│   ├── BHXH/\n│   └── Thue_TNCN/\n├── <b>02_BHXH/</b>\n│   └── <strong>'+period()+'/</strong>\n├── <b>03_Cong_Luong/</b>\n│   └── <strong>'+period()+'/</strong>\n│       ├── 01_Cham_cong/\n│       └── 02_Tinh_luong/\n└── <b>04_Tro_ly/</b></pre>'+
  '<div class="pair"><button class="btn" onclick="goFlow(1)">Lấy lệnh mở tháng</button><button class="smallbtn" onclick="copy(path()+\'/\',\'Đã sao chép đường dẫn tương đối\')">Sao chép đường dẫn</button></div>'+
  '<p class="note">Đường dẫn tính từ thư mục dự án c&amp;b-work. Tháng được tạo sẵn là 2026-12.</p></article>'+
- '<article class="box"><span class="pill">Cách sắp xếp</span><h2>Đặt file của bạn ở đâu?</h2><div class="guide">'+config.folders.map(([name,t])=>'<div><b><code>'+name+'</code></b><p class="desc">'+t+'</p></div>').join('')+'</div>'+
- '<div class="hint">Công, phép, ca và tăng ca để ở <b>01_Cham_cong</b>. Lương, thưởng, phụ cấp và đối soát để ở <b>02_Tinh_luong</b>.</div><p class="desc">Một file có cả công và lương? Giữ một bản trong thư mục lương có giới hạn quyền đọc. Chỉ định rõ sheet được phép dùng. Tránh chia sẻ cả thư mục tháng.</p><p style="margin-top:15px"><button class="inline" onclick="goFlow(0)">Xem cách nhận diện file hiện có →</button></p></article></div>'
+ '<article class="box"><span class="pill">Cách sắp xếp</span><h2>Đặt file của bạn ở đâu?</h2><div class="guide">'+config.folders.concat([['04_Tro_ly/','Mỗi trợ lý có một thư mục hướng dẫn. Xem nhiệm vụ, phạm vi và yêu cầu mẫu trong mục Trợ lý.']]).map(([name,t])=>'<div><b><code>'+name+'</code></b><p class="desc">'+t+'</p></div>').join('')+'</div>'+
+ '<div class="hint">Công, phép, ca và tăng ca để ở <b>01_Cham_cong</b>. Lương, thưởng, phụ cấp và đối soát để ở <b>02_Tinh_luong</b>.</div><p class="desc">Một file có cả công và lương? Giữ một bản trong thư mục lương có giới hạn quyền đọc. Chỉ định rõ sheet được phép dùng. Tránh chia sẻ cả thư mục tháng.</p><p style="margin-top:15px"><button class="inline" onclick="goFlow(0)">Xem cách nhận diện file</button> · <button class="inline" onclick="openDirectory()">Xem danh sách trợ lý</button></p></article></div>'
 
  }else if(n===2){
  view.innerHTML='<div class="hint"><b>Đã có file của công ty?</b> Giữ nguyên file và dùng <button class="inline" onclick="goFlow(0)">Xem file của tôi</button>. Các tiêu đề bên dưới chỉ để tham khảo khi bạn muốn tạo bảng mới.</div><p class="subtitle">Sao chép và dán vào ô A1 của sheet trống. Mỗi cột cách nhau bằng tab. Đặt cột mã ở dạng Text trước khi nhập dữ liệu để giữ số 0 đầu.</p><div class="cardlist">'+tables.map(([k,u,h],i)=>'<article class="box"><div class="row"><h3>'+k+'</h3><button class="smallbtn" aria-label="Sao chép cột '+k+'" onclick="copy(tables['+i+'][2].split(\'|\').join(\'\\t\'),\'Đã sao chép tiêu đề. Dán vào ô A1.\')">Sao chép cột</button></div><p class="desc">'+u+'.</p><details><summary>'+sheets[i]+' · '+h.split('|').length+' cột</summary><div class="ex">'+h.split('|').join(' · ')+'</div></details></article>').join('')+'</div><p class="note">Các mẫu chỉ gồm tiêu đề, chưa có công thức. <a href=".huong_dan/Mau_cot.md">Xem tất cả mẫu cột</a></p>'
@@ -216,11 +381,12 @@ const now=new Date()
 for(let m=1;m<=12;m++){const val=String(m).padStart(2,'0');month.add(new Option('Tháng '+val,val))}
 for(let y=1901;y<=Math.max(2100,now.getFullYear()+10);y++)year.add(new Option(String(y),String(y)))
 month.value=String(now.getMonth()+1).padStart(2,'0');year.value=String(now.getFullYear())
-for(const e of [month,year])e.addEventListener('change',()=>{if(tab<2)render(tab)})
+for(const e of [month,year])e.addEventListener('change',()=>{if(tab<2||tab===4)render(tab)})
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>render(Number(b.dataset.tab))))
 el('try').addEventListener('click',()=>render(3));el('close').addEventListener('click',closeClip)
 window.addEventListener('resize',resizePrompt);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeClip()})
-render(0)
+render(location.hash==='#tro-ly'?4:0)
+window.addEventListener('hashchange',()=>{if(location.hash==='#tro-ly')openDirectory()})
 </script>
 </body>
 </html>

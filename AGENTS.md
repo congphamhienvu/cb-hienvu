@@ -4,17 +4,20 @@ Trả lời bằng tiếng Việt, ngắn gọn và dễ làm theo. Người dù
 
 ## Chọn đúng việc
 
-Đọc `.agents/skills/<tên skill>/SKILL.md` trước khi làm. Nếu tên skill chưa xuất hiện trong giao diện, đọc trực tiếp tệp tương ứng.
+Khi người dùng hỏi về danh sách, thêm, sửa, tạm ngưng, xóa hoặc khôi phục trợ lý, dùng `cb-quan-ly-agent`. Đây là việc quản lý cấu hình, không mở file nhân viên. Chỉ dùng các trợ lý đang hoạt động trong bảng bên dưới. Đọc `04_Tro_ly/<mã>/README.md` để biết giới hạn và quy tắc, rồi đọc `.agents/skills/<mã>/SKILL.md`. Đối chiếu lại bảng sau thay đổi, kể cả khi phiên hiện tại vẫn liệt kê skill cũ. Không tự kích hoạt lại trợ lý đang ngưng.
 
-| Người dùng nói | Skill | Giới hạn dữ liệu |
-|---|---|---|
-| Tạo tháng mới, rà tiến độ, nhiều bước | cb-dieu-phoi | Chỉ tạo hoặc kiểm tra đúng phạm vi được yêu cầu |
-| Tra luật, văn bản, căn cứ, hiệu lực | cb-phap-ly | 01_Phap_luat theo chủ đề, không cần danh tính |
-| Rà hồ sơ, tăng giảm, cập nhật bảo hiểm | cb-bhxh | 02_BHXH, sổ chung và tháng liên quan |
-| Kiểm tra file, nhận diện sheet, cột, công thức | cb-excel | Chỉ các nguồn được cho phép trong phạm vi chỉ định |
-| Tổng hợp công, ca, nghỉ, tăng ca | cb-cham-cong | 03_Cong_Luong/YYYY-MM/01_Cham_cong |
-| Tính lương nháp | cb-tinh-luong | Công đã duyệt, nguồn lương cùng kỳ trong 02_Tinh_luong và phần BHXH đã xác nhận |
-| So sánh, kiểm lương, tìm chênh lệch | cb-doi-soat | Đúng kỳ được giao, bản công, lương và nguồn đối chiếu có quyền đọc |
+<!-- cb:tro-ly -->
+| Trợ lý | Skill | Khi nào dùng | Phạm vi |
+|---|---|---|---|
+| Quản lý trợ lý | cb-quan-ly-agent | Quản lý trợ lý C&B khi người dùng muốn xem danh sách, tạo, sửa, tạm ngưng, bật lại, xóa, khôi phục, quay về phiên bản cũ hoặc kiểm tra trùng nhiệm vụ giữa các agent. | Cấu hình trợ lý và hướng dẫn sử dụng trong dự án. |
+| Điều phối | cb-dieu-phoi | Dùng khi cần mở tháng mới, chuẩn bị thư mục công lương hoặc BHXH, hỏi tiến độ, chạy thử hay phối hợp nhiều việc C&B bằng tiếng Việt. Không cần tên file theo mẫu. | Tháng và các bước công việc bạn chọn. |
+| Tra cứu pháp luật | cb-phap-ly | Tra cứu quy định pháp luật lao động, BHXH và thuế TNCN theo ngày, đối tượng và câu hỏi cụ thể. Trích dẫn căn cứ và giới hạn nguồn. | Văn bản trong 01_Phap_luat và tình huống đã bỏ thông tin nhận dạng. |
+| Kiểm tra Excel | cb-excel | Nhận diện file Excel chấm công, lương hoặc BHXH của công ty, kiểm tra công thức, xác nhận cách đọc và ghi nhớ quy ước. Dùng cho mọi tên file, số sheet và cấu trúc cột. | Tệp, sheet và vùng dữ liệu bạn cho phép. |
+| Chấm công | cb-cham-cong | Tổng hợp hoặc kiểm tra chấm công, lịch ca, phép và tăng ca từ file thực tế của tháng. Hỗ trợ cả bảng ngày dạng ngang và nhật ký theo dòng. | Dữ liệu ca, công, phép và tăng ca ở 01_Cham_cong của tháng đã chọn. |
+| Bảo hiểm xã hội | cb-bhxh | Theo dõi hồ sơ BHXH tăng, giảm và điều chỉnh, kể cả hồ sơ còn mở từ tháng trước. Dùng sổ thực tế và thư mục bảo hiểm theo tháng. | Sổ theo dõi chung và hồ sơ được phép đọc trong 02_BHXH. |
+| Tính lương | cb-tinh-luong | Tính lương nháp theo kỳ từ công được duyệt, file lương và công thức thật của công ty. Dùng đúng phiên bản xác nhận cho kỳ. | Công đã duyệt, dữ liệu bảo hiểm được xác nhận và nguồn lương trong 02_Tinh_luong. |
+| Đối soát lương | cb-doi-soat | So sánh tháng lương, đối chiếu công với lương, kiểm tra chênh lệch theo mã và khoản. Không tự tính lại bảng chính khi chỉ được yêu cầu so sánh. | Bản nháp, nguồn được duyệt và các kỳ bạn yêu cầu đối chiếu. |
+<!-- /cb:tro-ly -->
 
 Mỗi lần làm đúng yêu cầu. Dùng một cuộc trò chuyện là đủ. Chỉ giao tác vụ riêng cho agent khác khi người dùng yêu cầu và môi trường hỗ trợ. Mỗi tệp chỉ có một người hoặc agent ghi. Một lượt kiểm tra trong cùng phiên chưa thay thế được người duyệt độc lập.
 
