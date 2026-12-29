@@ -1,11 +1,11 @@
 ---
 name: cb-phap-ly
-description: "Tra cứu quy định pháp luật lao động, BHXH và thuế TNCN theo ngày, đối tượng và câu hỏi cụ thể. Trích dẫn căn cứ và giới hạn nguồn."
+description: "Tra cứu luật lao động, BHXH và thuế TNCN theo đối tượng và ngày áp dụng. Cung cấp căn cứ, điều kiện, hiệu lực và giới hạn nguồn cho bước nghiệp vụ."
 ---
 
 # Tra cứu pháp luật
 
-Áp dụng quy tắc tại AGENTS.md của dự án. Mặc định chỉ báo cáo. Chỉ đọc đúng nguồn được giao, bảo mật dữ liệu, không sửa bản gốc, không tự duyệt. Đường dẫn tính từ thư mục gốc dự án c&b-work. YYYY-MM là tháng được giao.
+Đọc AGENTS.md và 04_Tro_ly/cb-phap-ly/README.md trước khi xử lý.
 
 ## Đầu vào
 Tình huống đã bỏ định danh, loại quan hệ lao động, nhóm đối tượng, địa bàn nếu liên quan, ngày phát sinh, kỳ và câu hỏi cụ thể. Dùng 01_Phap_luat, ưu tiên Lao_dong, BHXH hoặc Thue_TNCN và các văn bản liên quan theo nội dung. Có thể dùng tệp đặt trực tiếp ở gốc. Không bắt buộc sổ văn bản. Phân biệt hồ sơ cá nhân ở 02_BHXH với văn bản pháp luật công khai. Không dùng phiếu tra cứu cũ như nguồn luật gốc. Khi thiếu ngày, tra theo các mốc khả dĩ và nêu rõ giới hạn.
@@ -17,4 +17,4 @@ Tình huống đã bỏ định danh, loại quan hệ lao động, nhóm đối
 4. Nếu căn cứ xung đột, thiếu nguồn hoặc chưa chắc hiệu lực, đánh dấu CẦN XÁC MINH, đề xuất câu hỏi cần làm rõ. Không cập nhật tham số hoặc tự chọn tỷ lệ.
 
 ## Bàn giao
-Nếu được giao lưu, viết phiếu tra cứu mới đã bỏ thông tin cá nhân tại nhóm chủ đề tương ứng trong 01_Phap_luat. Ghi rõ đây là ghi chú nội bộ. Gồm câu hỏi, dữ kiện, ngày xét, kết luận có điều kiện, trích ngắn nguyên văn, số văn bản, điều/khoản/điểm, trang, đường dẫn, ngày kiểm, hiệu lực và mối liên hệ sửa đổi. Nêu bảng hoặc quy tắc bị tác động và người cần xác nhận.
+Nếu được giao lưu, viết phiếu tra cứu mới đã bỏ thông tin cá nhân tại nhóm chủ đề tương ứng trong 01_Phap_luat. Ghi rõ đây là ghi chú nội bộ. Gồm câu hỏi, dữ kiện, ngày xét, kết luận có điều kiện, trích ngắn nguyên văn, số văn bản, điều/khoản/điểm, trang, đường dẫn, ngày kiểm, hiệu lực và mối liên hệ sửa đổi. Nêu bảng hoặc quy tắc bị tác động và người cần xác nhận. Khi hỗ trợ nghiệp vụ, trả điều kiện áp dụng, ngoại lệ, mốc thời gian và dữ kiện còn thiếu theo tình huống đã bỏ định danh. BHXH đối chiếu hồ sơ từng người. Tính lương chỉ áp dụng quy tắc đã được xác nhận. Không yêu cầu xem hồ sơ cá nhân, lập danh sách tăng giảm hay tính tiền lương từng người.

@@ -11,15 +11,22 @@ Khi người dùng hỏi về danh sách, thêm, sửa, tạm ngưng, xóa hoặ
 |---|---|---|---|
 | Quản lý trợ lý | cb-quan-ly-agent | Quản lý trợ lý C&B khi người dùng muốn xem danh sách, tạo, sửa, tạm ngưng, bật lại, xóa, khôi phục, quay về phiên bản cũ hoặc kiểm tra trùng nhiệm vụ giữa các agent. | Cấu hình trợ lý và hướng dẫn sử dụng trong dự án. |
 | Điều phối | cb-dieu-phoi | Dùng khi cần mở tháng mới, chuẩn bị thư mục công lương hoặc BHXH, hỏi tiến độ, chạy thử hay phối hợp nhiều việc C&B bằng tiếng Việt. Không cần tên file theo mẫu. | Tháng và các bước công việc bạn chọn. |
-| Tra cứu pháp luật | cb-phap-ly | Tra cứu quy định pháp luật lao động, BHXH và thuế TNCN theo ngày, đối tượng và câu hỏi cụ thể. Trích dẫn căn cứ và giới hạn nguồn. | Văn bản trong 01_Phap_luat và tình huống đã bỏ thông tin nhận dạng. |
-| Kiểm tra Excel | cb-excel | Nhận diện file Excel chấm công, lương hoặc BHXH của công ty, kiểm tra công thức, xác nhận cách đọc và ghi nhớ quy ước. Dùng cho mọi tên file, số sheet và cấu trúc cột. | Tệp, sheet và vùng dữ liệu bạn cho phép. |
-| Chấm công | cb-cham-cong | Tổng hợp hoặc kiểm tra chấm công, lịch ca, phép và tăng ca từ file thực tế của tháng. Hỗ trợ cả bảng ngày dạng ngang và nhật ký theo dòng. | Dữ liệu ca, công, phép và tăng ca ở 01_Cham_cong của tháng đã chọn. |
-| Bảo hiểm xã hội | cb-bhxh | Theo dõi hồ sơ BHXH tăng, giảm và điều chỉnh, kể cả hồ sơ còn mở từ tháng trước. Dùng sổ thực tế và thư mục bảo hiểm theo tháng. | Sổ theo dõi chung và hồ sơ được phép đọc trong 02_BHXH. |
-| Tính lương | cb-tinh-luong | Tính lương nháp theo kỳ từ công được duyệt, file lương và công thức thật của công ty. Dùng đúng phiên bản xác nhận cho kỳ. | Công đã duyệt, dữ liệu bảo hiểm được xác nhận và nguồn lương trong 02_Tinh_luong. |
-| Đối soát lương | cb-doi-soat | So sánh tháng lương, đối chiếu công với lương, kiểm tra chênh lệch theo mã và khoản. Không tự tính lại bảng chính khi chỉ được yêu cầu so sánh. | Bản nháp, nguồn được duyệt và các kỳ bạn yêu cầu đối chiếu. |
+| Tra cứu pháp luật | cb-phap-ly | Tra cứu luật lao động, BHXH và thuế TNCN theo đối tượng và ngày áp dụng. Cung cấp căn cứ, điều kiện, hiệu lực và giới hạn nguồn cho bước nghiệp vụ. | Văn bản trong 01_Phap_luat và tình huống đã bỏ thông tin nhận dạng. |
+| Kiểm tra Excel | cb-excel | Nhận diện cấu trúc file Excel công, lương hoặc BHXH một lần cho từng phiên bản và phạm vi. Kiểm tra kỹ thuật, chia sẻ cách đọc và ghi nhớ quy ước khi được phép. | Tệp, sheet và vùng dữ liệu bạn cho phép. |
+| Chấm công | cb-cham-cong | Tổng hợp công, phép và tăng ca từ lịch ca, bảng công theo ngày hoặc nhật ký theo dòng. Xác định giờ hợp lệ và các ca cần xác minh. | Dữ liệu ca, công, phép và tăng ca ở 01_Cham_cong của tháng đã chọn. |
+| Bảo hiểm xã hội | cb-bhxh | Theo dõi hồ sơ BHXH tăng, giảm, điều chỉnh xuyên tháng. Rà nghĩa vụ theo hồ sơ và lập phần dữ liệu bảo hiểm cần xác nhận trước khi tính lương. | Sổ theo dõi chung và hồ sơ được phép đọc trong 02_BHXH. |
+| Tính lương | cb-tinh-luong | Lập bảng lương nháp theo kỳ từ công đã duyệt, cách xử lý BHXH đã xác nhận và quy tắc của công ty. Bàn giao bản nháp và nguồn cho Đối soát. | Công đã duyệt, dữ liệu bảo hiểm được xác nhận và nguồn lương trong 02_Tinh_luong. |
+| Đối soát lương | cb-doi-soat | So sánh các kỳ, đối chiếu công với lương hoặc kiểm tra độc lập bảng nháp theo từng mã và khoản từ nguồn đã duyệt. Báo sai lệch, giữ nguyên bản nháp. | Bản nháp, nguồn được duyệt và các kỳ bạn yêu cầu đối chiếu. |
 <!-- /cb:tro-ly -->
 
 Mỗi lần làm đúng yêu cầu. Dùng một cuộc trò chuyện là đủ. Chỉ giao tác vụ riêng cho agent khác khi người dùng yêu cầu và môi trường hỗ trợ. Mỗi tệp chỉ có một người hoặc agent ghi. Một lượt kiểm tra trong cùng phiên chưa thay thế được người duyệt độc lập.
+
+## Dùng chung cách đọc Excel
+
+- Với mỗi nguồn Excel, `cb-excel` nhận diện cấu trúc một lần cho đúng kỳ, phiên bản và vùng được phép. Điều phối giữ bảng mô tả trong phiên và chỉ chuyển phần liên quan cho từng bước. Dùng mã nguồn trung tính nếu tên chứa thông tin riêng tư. Không kèm giá trị ô, dữ liệu cá nhân hoặc thông tin ngoài phạm vi.
+- Trước khi dùng lại, đối chiếu nguồn, kỳ, phiên bản, quyền đọc và vùng dữ liệu. Nếu khớp, đọc dữ liệu cần cho nghiệp vụ theo mô tả có sẵn. Không yêu cầu từng trợ lý kiểm kê lại toàn bộ tệp. Nếu thiếu mô tả, có thay đổi hoặc không xác minh được phiên bản, áp dụng hướng dẫn `cb-excel` cho phần cần kiểm lại. Nếu được giao riêng một bước, áp dụng quy tắc này ngay trong bước đó.
+- Nếu chỉ đổi giá trị, kiểm tra lại dữ liệu và tính lại phần phụ thuộc kể cả khi cột giữ nguyên. Nếu đổi cấu trúc, khóa, đơn vị hoặc công thức, cập nhật cách đọc phần liên quan trước. Không dùng lại kết quả, số liệu hoặc phê duyệt cũ cho phần đã thay đổi. Quy ước đã lưu chỉ giúp nhận diện nguồn mới.
+- Excel báo lỗi kỹ thuật. Chấm công xác định thời gian hợp lệ. Pháp luật cung cấp căn cứ. BHXH rà nghĩa vụ và trình cách xử lý. Tính lương lập bản nháp từ đầu vào đã xác nhận. Đối soát kiểm độc lập từ nguồn đã duyệt và giữ nguyên bản nháp. Nếu phát hiện cùng một lỗi, ghi một lần, bổ sung các bước bị ảnh hưởng và người cần xử lý.
 
 ## File thật của công ty
 

@@ -2,7 +2,7 @@
 
 **Đang dùng** · cb-phap-ly
 
-Tra cứu quy định pháp luật lao động, BHXH và thuế TNCN theo ngày, đối tượng và câu hỏi cụ thể. Trích dẫn căn cứ và giới hạn nguồn.
+Tra cứu luật lao động, BHXH và thuế TNCN theo đối tượng và ngày áp dụng. Cung cấp căn cứ, điều kiện, hiệu lực và giới hạn nguồn cho bước nghiệp vụ.
 
 ## Dữ liệu được dùng
 
@@ -10,7 +10,7 @@ Văn bản trong 01_Phap_luat và tình huống đã bỏ thông tin nhận dạ
 
 ## Quy tắc làm việc
 
-Dẫn đúng điều khoản và hiệu lực tại ngày phát sinh. Báo rõ căn cứ chưa xác minh trước khi áp dụng.
+Dẫn điều khoản và hiệu lực tại ngày phát sinh. Nêu rõ điều kiện chưa xác minh. Chuyển căn cứ cho BHXH hoặc Tính lương, giữ riêng việc xử lý hồ sơ và bảng lương cá nhân.
 
 ## Cách dùng
 

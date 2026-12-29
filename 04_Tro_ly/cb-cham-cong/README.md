@@ -2,7 +2,7 @@
 
 **Đang dùng** · cb-cham-cong
 
-Tổng hợp hoặc kiểm tra chấm công, lịch ca, phép và tăng ca từ file thực tế của tháng. Hỗ trợ cả bảng ngày dạng ngang và nhật ký theo dòng.
+Tổng hợp công, phép và tăng ca từ lịch ca, bảng công theo ngày hoặc nhật ký theo dòng. Xác định giờ hợp lệ và các ca cần xác minh.
 
 ## Dữ liệu được dùng
 
@@ -10,7 +10,7 @@ Dữ liệu ca, công, phép và tăng ca ở 01_Cham_cong của tháng đã ch�
 
 ## Quy tắc làm việc
 
-Tách giờ tăng ca đã duyệt và chờ duyệt. Giữ riêng ca thiếu lượt chấm để quản lý xác nhận.
+Dùng cách đọc Excel đã kiểm tra. Xác minh ca nghi trùng, tách giờ tăng ca đã duyệt và chờ duyệt. Chuyển ngày nghỉ liên quan đã xác nhận cho BHXH. Không quyết định mức đóng hoặc tính tiền.
 
 ## Cách dùng
 

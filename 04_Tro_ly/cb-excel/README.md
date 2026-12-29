@@ -2,7 +2,7 @@
 
 **Đang dùng** · cb-excel
 
-Nhận diện file Excel chấm công, lương hoặc BHXH của công ty, kiểm tra công thức, xác nhận cách đọc và ghi nhớ quy ước. Dùng cho mọi tên file, số sheet và cấu trúc cột.
+Nhận diện cấu trúc file Excel công, lương hoặc BHXH một lần cho từng phiên bản và phạm vi. Kiểm tra kỹ thuật, chia sẻ cách đọc và ghi nhớ quy ước khi được phép.
 
 ## Dữ liệu được dùng
 
@@ -10,7 +10,7 @@ Tệp, sheet và vùng dữ liệu bạn cho phép.
 
 ## Quy tắc làm việc
 
-Giữ nguyên tên, công thức và file gốc. Xác định khóa, đơn vị và các dòng bị lặp trước khi ghép.
+Giữ nguyên file và công thức gốc. Bàn giao cách đọc cột, khóa, đơn vị và lỗi kỹ thuật. Kiểm tra lại phần thay đổi. Chuyển việc xác định công hợp lệ, nghĩa vụ BHXH và số tiền cho đúng trợ lý nghiệp vụ.
 
 ## Cách dùng
 

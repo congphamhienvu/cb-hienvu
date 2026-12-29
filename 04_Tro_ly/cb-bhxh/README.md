@@ -2,7 +2,7 @@
 
 **Đang dùng** · cb-bhxh
 
-Theo dõi hồ sơ BHXH tăng, giảm và điều chỉnh, kể cả hồ sơ còn mở từ tháng trước. Dùng sổ thực tế và thư mục bảo hiểm theo tháng.
+Theo dõi hồ sơ BHXH tăng, giảm, điều chỉnh xuyên tháng. Rà nghĩa vụ theo hồ sơ và lập phần dữ liệu bảo hiểm cần xác nhận trước khi tính lương.
 
 ## Dữ liệu được dùng
 
@@ -10,7 +10,7 @@ Sổ theo dõi chung và hồ sơ được phép đọc trong 02_BHXH.
 
 ## Quy tắc làm việc
 
-Giữ mã hồ sơ qua các tháng, đối chiếu bằng chứng và tách việc cần xác nhận cho lương. Không tự khai nộp.
+Giữ mã hồ sơ qua các tháng. Dùng số ngày nghỉ đã xác nhận và căn cứ đúng thời điểm. Tách phần người lao động, phần công ty và khoản chờ trước khi bàn giao. Không tự khai nộp hoặc ghi vào bảng lương.
 
 ## Cách dùng
 

@@ -10,7 +10,7 @@ Tháng và các bước công việc bạn chọn.
 
 ## Quy tắc làm việc
 
-Chỉ tạo thư mục còn thiếu. Giữ nguyên dữ liệu cũ và nêu rõ các bước cần bạn xác nhận.
+Chỉ tạo thư mục còn thiếu. Giữ nguyên dữ liệu cũ. Chia sẻ cách đọc Excel theo phạm vi từng bước, gộp lỗi trùng và nêu phần cần bạn xác nhận trước khi tính lương.
 
 ## Cách dùng
 

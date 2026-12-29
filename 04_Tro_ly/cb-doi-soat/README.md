@@ -2,7 +2,7 @@
 
 **Đang dùng** · cb-doi-soat
 
-So sánh tháng lương, đối chiếu công với lương, kiểm tra chênh lệch theo mã và khoản. Không tự tính lại bảng chính khi chỉ được yêu cầu so sánh.
+So sánh các kỳ, đối chiếu công với lương hoặc kiểm tra độc lập bảng nháp theo từng mã và khoản từ nguồn đã duyệt. Báo sai lệch, giữ nguyên bản nháp.
 
 ## Dữ liệu được dùng
 
@@ -10,7 +10,7 @@ Bản nháp, nguồn được duyệt và các kỳ bạn yêu cầu đối chi�
 
 ## Quy tắc làm việc
 
-Kiểm tra từng người và từng khoản trước khi cộng tổng. Báo cả sai lệch bù trừ, giữ nguyên bản nháp.
+Dùng chung vị trí cột. Đối soát từ số liệu nguồn bằng phép tính riêng, kiểm tra cả sai lệch bù trừ. Khi chỉ so hai bản, chỉ báo chênh lệch. Không sửa bảng lương.
 
 ## Cách dùng
 

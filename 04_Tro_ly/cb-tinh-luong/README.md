@@ -2,7 +2,7 @@
 
 **Đang dùng** · cb-tinh-luong
 
-Tính lương nháp theo kỳ từ công được duyệt, file lương và công thức thật của công ty. Dùng đúng phiên bản xác nhận cho kỳ.
+Lập bảng lương nháp theo kỳ từ công đã duyệt, cách xử lý BHXH đã xác nhận và quy tắc của công ty. Bàn giao bản nháp và nguồn cho Đối soát.
 
 ## Dữ liệu được dùng
 
@@ -10,7 +10,7 @@ Công đã duyệt, dữ liệu bảo hiểm được xác nhận và nguồn l�
 
 ## Quy tắc làm việc
 
-Chỉ tính bản nháp theo quy tắc có hiệu lực. Giữ riêng phần chưa đủ căn cứ và không phát lệnh chi.
+Chỉ lập bản nháp cho phần đủ căn cứ. Dùng giờ công đã duyệt, ghi nhận mỗi khoản bảo hiểm đúng một lần và giữ riêng phần công ty. Không tự duyệt, xác nhận đối soát hoặc phát lệnh chi.
 
 ## Cách dùng
 

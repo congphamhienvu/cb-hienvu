@@ -2,6 +2,10 @@
 
 **Mở [Bat_dau.html](Bat_dau.html)** để chọn tháng, xem sơ đồ và lấy câu lệnh. Mở dự án `c&b-work` trong Codex để dùng các skill. Bạn có thể nói chuyện bình thường với trợ lý.
 
+**Lưu ý về bảo mật**
+
+Kho GitHub này công khai. Git nhận cả tệp mới trong `02_BHXH` và `03_Cong_Luong`. Kiểm tra danh sách tệp trước khi commit để tránh công khai bảng lương, hồ sơ bảo hiểm hoặc thông tin nhân viên.
+
 ## Lần đầu
 
 1. Dùng dữ liệu giả hoặc bản đã ẩn danh được công ty cho phép. Đã có sẵn tháng 2026-12. Với tháng khác, nói “Tạo thư mục công lương và BHXH tháng 01/2027 giúp tôi”.
@@ -30,7 +34,7 @@ Các thư mục nghiệp vụ ban đầu trống. Đặt sổ BHXH dùng xuyên 
 
 ## Xem tài liệu
 
-Trong [Tài liệu](Bat_dau.html#tai-lieu), chọn **Pháp luật** để tìm theo tên hoặc số văn bản. **Mở PDF** dùng bản lưu trong `01_Phap_luat` trên máy. Nếu bạn vừa tải dự án từ GitHub hoặc đã di chuyển PDF, dùng **Nguồn Chính phủ** để đọc bản gốc trực tuyến.
+Trong [Tài liệu](Bat_dau.html#tai-lieu), chọn **Pháp luật** để tìm theo tên hoặc số văn bản. **Mở PDF** dùng bản lưu trong `01_Phap_luat` trên máy. Các PDF pháp luật đi kèm khi tải dự án từ GitHub. Bạn có thể chọn **Nguồn Chính phủ** để đối chiếu bản gốc trực tuyến.
 
 Để xem danh sách thực tế sau khi thêm tài liệu, bấm **Chọn thư mục** và chọn `01_Phap_luat` hoặc thư mục nghiệp vụ được phép xem. Trình duyệt có thể yêu cầu xác nhận cho cả thư mục con. Trang xử lý danh sách tại máy và không tải tệp lên mạng.
 
@@ -55,6 +59,21 @@ Mở [mục Trợ lý](Bat_dau.html#tro-ly) để xem nhiệm vụ, quy tắc v�
 | [Đối soát lương](04_Tro_ly/cb-doi-soat/README.md) | Đang dùng | Đối soát lương tháng 12/2026 với nguồn đã duyệt và kỳ trước nếu có. Báo chênh lệch từng mã, kể cả các lỗi bù trừ. |
 <!-- /cb:tro-ly -->
 
+### Cách các trợ lý phối hợp
+
+Excel xác định cách đọc từng bảng một lần cho mỗi phiên bản và phạm vi được phép. Trong cùng cuộc trò chuyện, Điều phối chuyển cho mỗi bước phần mô tả cột cần dùng. Mỗi trợ lý vẫn đọc dữ liệu gốc cần thiết cho việc của mình. Nếu bạn sửa số liệu nhưng giữ nguyên cột, trợ lý kiểm tra lại dữ liệu và các kết quả bị ảnh hưởng.
+
+| Bước | Kết quả bạn nhận được |
+|---|---|
+| Kiểm tra Excel | Danh sách nguồn, cách đọc cột, đơn vị và lỗi kỹ thuật. |
+| Chấm công | Tổng công, phép, tăng ca và những ca cần xác minh. |
+| BHXH và Pháp luật | BHXH rà hồ sơ, dùng ngày nghỉ đã xác nhận nếu cần và trình khoản ảnh hưởng lương. Pháp luật giải thích căn cứ đúng thời điểm. |
+| Bạn xác nhận | Duyệt công, xác nhận cách xử lý BHXH, khoản phát sinh và quy tắc áp dụng. |
+| Tính lương | Bảng lương nháp theo đúng phiên bản đầu vào đã xác nhận. |
+| Đối soát | Báo cáo chênh lệch theo từng người và khoản, kiểm lại từ nguồn đã duyệt. Người kiểm tra độc lập rà soát trước khi duyệt chi. |
+
+Bạn có thể nói “Rà công và BHXH tháng 12/2026. Dùng chung cách đọc Excel, gộp lỗi trùng và cho tôi biết việc nào cần xác nhận trước khi tính lương. Chỉ báo cáo.”
+
 ### Quản lý bằng tiếng Việt
 
 - “Tôi muốn thêm trợ lý thuế TNCN để tra cứu văn bản trong 01_Phap_luat/Thue_TNCN. Kiểm tra xem việc này đã có trợ lý phụ trách chưa.”
@@ -62,7 +81,7 @@ Mở [mục Trợ lý](Bat_dau.html#tro-ly) để xem nhiệm vụ, quy tắc v�
 - “Tạm ngưng trợ lý BHXH.” Khi cần dùng tiếp, nói “Bật lại trợ lý BHXH.”
 - “Cho tôi xem lịch sử sửa trợ lý Excel” hoặc “Khôi phục bản trước lần sửa gần nhất.”
 
-Khi bạn xác nhận xóa một trợ lý nghiệp vụ, công cụ chuyển cấu hình vào kho và gỡ khỏi danh sách đang dùng. Có thể yêu cầu khôi phục bằng tên. Tạm ngưng vẫn giữ hướng dẫn trong 04_Tro_ly. Lịch sử sửa lưu riêng trên máy, Git bỏ qua `.lich_su_tro_ly`. Các cấu hình và hướng dẫn có thể được đưa lên repo công khai. Đừng lưu hồ sơ hay tên nhân viên trong đó.
+Khi bạn xác nhận xóa một trợ lý nghiệp vụ, công cụ chuyển cấu hình vào kho và gỡ khỏi danh sách đang dùng. Có thể yêu cầu khôi phục bằng tên. Tạm ngưng vẫn giữ hướng dẫn trong 04_Tro_ly. Lịch sử sửa được lưu trong `.lich_su_tro_ly` và có thể được đưa lên GitHub cùng các cấu hình trợ lý. Đừng ghi thông tin cá nhân vào lịch sử hoặc hướng dẫn.
 
 Sau khi thay đổi cấu hình, tải lại trang hướng dẫn. Mở phiên Codex mới nếu danh sách chưa được nạp lại.
 
