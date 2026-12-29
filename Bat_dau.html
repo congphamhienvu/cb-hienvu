@@ -340,6 +340,13 @@ html.locked,html:has(#access[open]){overflow:hidden}
 #access input{display:block;width:100%;border:1px solid var(--border);border-radius:10px;padding:10px;margin:6px 0;font-size:16px}
 #access #access-message{color:#903a24;margin-top:12px}
 #access button{width:100%;margin-top:10px;justify-content:center}
+#access .password-field{position:relative}
+#access .password-field input{padding-right:48px}
+#access .password-field input::-ms-reveal{display:none}
+#access .eye{position:absolute;right:2px;top:2px;bottom:2px;width:42px;margin:0;display:flex;align-items:center;color:var(--muted);border-radius:8px}
+#access .eye:hover{color:var(--accent);background:var(--tint)}
+#access .eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#access .eye[aria-pressed=false] .slash{display:none}
 #access-toggle{color:var(--accent);padding:6px}
 .top nav{margin-left:auto}
 #logout{display:flex;align-items:center;gap:7px;white-space:nowrap;margin-left:8px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;color:var(--accent)}
@@ -1307,13 +1314,34 @@ window.addEventListener('hashchange',()=>{
  const popup=get('access'), form=get('access-form'), current=get('password')
  const next=get('new-password'), repeat=get('confirm-password'), message=get('access-message')
  const key='cb.password.v1:'+location.pathname
+ for(const field of [current,next,repeat]){
+   const label=field.closest('label')
+   label.htmlFor=field.id
+   const wrapper=document.createElement('div')
+   wrapper.className='password-field'
+   label.after(wrapper)
+   const eye=document.createElement('button')
+   eye.type='button'
+   eye.className='eye'
+   eye.setAttribute('aria-controls',field.id)
+   eye.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/></svg>'
+   wrapper.append(field,eye)
+   function reveal(visible){
+     field.type=visible?'text':'password'
+     eye.setAttribute('aria-pressed',String(visible))
+     eye.setAttribute('aria-label',field===repeat?'Hiện mật khẩu xác nhận':'Hiện '+label.textContent.trim().toLowerCase())
+     eye.title=visible?'Ẩn mật khẩu':'Hiện mật khẩu'
+   }
+   eye.onclick=()=>reveal(field.type==='password')
+   form.addEventListener('reset',()=>reveal(false))
+ }
  let changing=false, locked=true
  function show(change){
    changing=change
-   form.reset()
    message.textContent=''
    get('access-title').textContent=change?'Đổi mật khẩu':'Đăng nhập'
    get('password-label').textContent=change?'Mật khẩu hiện tại':'Mật khẩu'
+   form.reset()
    get('new-fields').hidden=!change
    next.required=repeat.required=change
    get('access-submit').textContent=change?'Lưu mật khẩu':'Đăng nhập'
@@ -1333,7 +1361,38 @@ window.addEventListener('hashchange',()=>{
  popup.onclose=()=>{if(locked&&!popup.open)show(false)}
  popup.oncancel=e=>{e.preventDefault();cancel()}
  get('access-toggle').onclick=()=>changing?cancel():show(true)
- get('logout').onclick=()=>location.reload()
+ const sessionKey='cb.session.until:'+location.pathname
+ const duration=4*60*60*1000
+ let expiryTimer
+ function refreshSession(){
+   clearTimeout(expiryTimer)
+   let remaining=0
+   try{remaining=Number(localStorage.getItem(sessionKey))-Date.now()}catch{}
+   if(remaining>0&&remaining<=duration){
+     expiryTimer=setTimeout(refreshSession,remaining)
+     if(locked){
+       locked=false
+       document.documentElement.classList.remove('locked')
+       if(popup.open)close()
+     }
+   }else if(!locked||!popup.open){
+     locked=true
+     document.documentElement.classList.add('locked')
+     if(get('reader').open)get('reader').close()
+     closeClip()
+     show(false)
+   }
+ }
+ window.addEventListener('pageshow',refreshSession)
+ window.addEventListener('focus',refreshSession)
+ document.addEventListener('visibilitychange',refreshSession)
+ window.addEventListener('storage',e=>{
+   if(e.key===sessionKey||e.key===null)refreshSession()
+ })
+ get('logout').onclick=()=>{
+   localStorage.removeItem(sessionKey)
+   location.reload()
+ }
  get('change-password').onclick=()=>show(true)
  async function digest(password,salt){
    const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits'])
@@ -1359,9 +1418,8 @@ window.addEventListener('hashchange',()=>{
        if(locked){show(false);message.textContent='Đã đổi mật khẩu. Hãy đăng nhập bằng mật khẩu mới.'}
        else{close();get('password-status').textContent='Đã đổi mật khẩu.'}
      }else{
-       locked=false
-       document.documentElement.classList.remove('locked')
-       close()
+       localStorage.setItem(sessionKey,String(Date.now()+duration))
+       refreshSession()
      }
    }catch{
      message.textContent='Không thể truy cập mật khẩu. Hãy kiểm tra quyền lưu dữ liệu của trình duyệt.'
@@ -1371,7 +1429,7 @@ window.addEventListener('hashchange',()=>{
      if(popup.open){current.focus();current.select()}
    }
  }
- show(false)
+ refreshSession()
 })()
 </script>
 </body>
