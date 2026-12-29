@@ -1,0 +1,21 @@
+---
+name: cb-bhxh
+description: "Theo dõi hồ sơ BHXH tăng, giảm và điều chỉnh, kể cả hồ sơ còn mở từ tháng trước. Dùng sổ thực tế và thư mục bảo hiểm theo tháng."
+---
+
+# Theo dõi BHXH
+
+Áp dụng quy tắc tại AGENTS.md của dự án. Mặc định chỉ báo cáo. Chỉ đọc đúng nguồn được giao, bảo mật dữ liệu, không sửa bản gốc, không tự duyệt. Đường dẫn tính từ thư mục gốc dự án c&b-work. YYYY-MM là tháng được giao.
+
+## Hai việc tách biệt
+Xem sổ theo dõi chung nếu có ở 02_BHXH và chứng từ kỳ được giao trong 02_BHXH/YYYY-MM. Tên sổ và cách chia sheet tùy công ty. Xác định vai trò nguồn qua cb-excel, không ép tạo sổ mới. Khi cần, lập trích xuất có mốc thời gian cho lương. Một hồ sơ giữ nguyên mã xuyên tháng. Chỉ dùng trường cần thiết đã được phép xử lý.
+
+## Thực hiện
+1. So danh sách đang tham gia, hồ sơ chưa xong và biến động hợp đồng, vào/ra, thay đổi căn cứ đóng, nghỉ, trở lại hoặc điều chỉnh hồi tố. Dùng ID sự kiện cùng mã nhân viên và thời điểm hiệu lực. Ngày phát sinh, ngày hiệu lực, ngày nộp, ngày trả kết quả và kỳ hạch toán có thể khác nhau.
+2. Nhận diện ứng viên tăng, giảm, điều chỉnh hoặc cần làm rõ. Xét từng phạm vi BHXH, BHYT, BHTN, nhóm, thời điểm, điều kiện và căn cứ được xác nhận. Nếu thiếu, giao câu hỏi đã bỏ định danh cho cb-phap-ly. Không suy ra nghĩa vụ từ một ngày vào làm hoặc một mã nghỉ.
+3. Lập danh sách chứng từ, căn cứ xác định hạn, hạn thực tế nếu đủ nguồn, người phụ trách và tình trạng. Dùng Mới → Chờ bổ sung → Sẵn sàng trình → Đã nộp → Cần bổ sung hoặc Có kết quả → Đã đối chiếu. Chỉ ghi nhận bước đã có bằng chứng. Kiểm tra trùng mã hồ sơ và các hồ sơ kéo sang tháng sau. Không tạo hồ sơ mới để thay trạng thái.
+4. Đối chiếu từng người và từng khoản giữa dữ liệu tham gia đầu kỳ, biến động, xác nhận từ cơ quan nếu có và dữ liệu dự kiến khấu trừ. Tách phần của người lao động, phần công ty và điều chỉnh kỳ trước. Đánh dấu hồ sơ chờ hoặc kết quả lệch để người có thẩm quyền xác nhận cách ghi nhận vào kỳ. Không tự loại một người hay tự truy thu.
+5. Khi kết quả về sau chốt, ghi chênh lệch, kỳ gốc và quyết định cần có. Không sửa bản cũ.
+
+## Bàn giao
+Trả đề xuất cập nhật theo ID cho chủ sổ 02_BHXH, danh sách chứng từ thiếu, trường hợp sắp đến hạn đã xác minh và chênh lệch. Nếu được giao, lưu trích xuất tối thiểu theo mốc, phiên bản và trạng thái cho người phụ trách xác nhận trong 03_Cong_Luong/YYYY-MM/02_Tinh_luong. Không sao chép toàn bộ hồ sơ vào bảng lương.
