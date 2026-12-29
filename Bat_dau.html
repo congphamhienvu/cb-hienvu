@@ -6,126 +6,185 @@
 <meta name="color-scheme" content="light">
 <title>C&amp;B · Hướng dẫn công lương và BHXH</title>
 <style>
-:root{--paper:#f4f5f0;--ink:#153633;--ink2:#516660;--muted:#526a65;--accent:#006552;--border:#d8e1da;--tint:#e0f1e9;--gold:#b27629}
+:root{
+ --ink:#143a36;--ink2:#405954;--muted:#59716d;--paper:#f4f7f5;--accent:#036b57;
+ --tint:#e3f5ec;--border:#dbe6e0;--line:#e6ede9;--shadow:0 2px 4px #173b2c04,0 7px 24px #173b2c04;
+ --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23395851' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ol,ul{margin:0}
-a{color:var(--accent);text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:none;background:none;font-weight:600;padding:0}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d49435;outline-offset:3px}
-code,.num{font:13px/1.5 "SFMono-Regular",Consolas,"Liberation Mono",monospace;overflow-wrap:anywhere}
-.wrap{max-width:1170px;margin:auto;padding:0 32px}
-.top{padding:24px 0 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand,.brand span,.period,.row,.copyrow,.bar,nav,.pill{display:flex;align-items:center;gap:12px}
-.brand{font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:1.6px}
-.brand span{display:inline-grid;place-items:center;font-size:15px;letter-spacing:-.5px;text-transform:none;border-radius:13px;background:var(--ink);width:51px;height:41px;color:#fff}
-.period{color:var(--ink2);font-weight:600;font-size:14px}
-input{background:white;padding:8px 10px;border:1px solid var(--border);border-radius:9px;font-weight:600;color:var(--ink);width:12.2em;max-width:48vw}
-.intro{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 0 23px}
-h1{font-size:clamp(30px,3.4vw,43px);font-weight:700;letter-spacing:-1.5px;line-height:1.2;margin-bottom:7px}
-.intro p{font-size:16px;color:var(--ink2)}
-.smallbtn:hover{background:var(--tint)}
-nav{gap:30px;border-bottom:1px solid #c9d5cc;margin-bottom:23px;padding:0 2px}
-nav button{color:var(--ink2);padding:10px 0 11px;border-bottom:3px solid transparent;margin-bottom:-1px}
-nav button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
-main{min-height:500px}
-.layout{display:grid;grid-template-columns:274px minmax(0,1fr);gap:24px;align-items:start}
-.menu{display:grid;gap:3px}
-.step{display:flex;align-items:center;text-align:left;gap:14px;padding:10px 14px;border-radius:11px;width:100%;line-height:1.42}
-.num{display:inline-flex;align-items:center;justify-content:center;font-weight:600;color:var(--ink2);border-radius:9px;border:1px solid #c6d6ca;width:34px;height:34px;flex-shrink:0}
-small{font-weight:400;display:block;color:var(--muted);font-size:13px}
-.step:hover{background:#e6ebe3}
-.step[aria-pressed=true]{background:var(--ink);color:#fff}
-.step[aria-pressed=true] small{color:#c1dbd6}
-.step[aria-pressed=true] .num{color:#153633;background:#bde5ce;border-color:#bde5ce}
-.box{border-radius:17px;background:white;border:1px solid var(--border);padding:26px 30px;min-width:0;box-shadow:0 4px 14px #10292005}
-.row,.copyrow,.bar{justify-content:space-between;flex-wrap:wrap}
-.pill,.tag{display:inline-flex;align-items:center;font-size:12px;font-weight:650;letter-spacing:.1px}
-.pill{background:var(--tint);color:var(--accent);padding:4px 10px;border-radius:7px}
-.tag{color:var(--muted)}
-h2{line-height:1.26;margin:12px 0 8px;font-size:clamp(21px,2.3vw,28px);letter-spacing:-.6px}
+a,.inline{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+a:hover,.inline:hover{text-decoration-thickness:2px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;font-weight:600;padding:0}
+button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid #128267;outline-offset:3px}
+code{font:13px/1.55 "SFMono-Regular",Consolas,"Liberation Mono",monospace;overflow-wrap:anywhere}
+.wrap{max-width:1184px;margin:auto;padding:0 32px}
+.icon{width:19px;height:19px;display:inline-block;flex-shrink:0;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top,.brand,nav,nav button,.intro,.period,.switcher,.row,.copyrow,.bar,.pair,.actionrow,.scope-field{display:flex;align-items:center;gap:12px}
+.top,.intro,.row,.copyrow,.bar,.actionrow{justify-content:space-between}
+.row,.copyrow,.bar,.pair,.actionrow,.scope-field{flex-wrap:wrap}
+.masthead{background:#fff;border-bottom:1px solid var(--border)}
+.top{min-height:68px}
+.brand{line-height:1.15;gap:11px;font-size:16px;letter-spacing:-.35px}
+.brand span{display:inline-grid;place-items:center;font-size:16px;font-weight:750;letter-spacing:-.7px;border-radius:11px;background:#0b5447;width:54px;height:38px;color:#fff}
+nav{gap:30px;align-self:stretch;align-items:stretch}
+nav button{gap:8px;color:var(--muted);padding:0 4px;position:relative;font-size:14px}
+nav button:hover,nav button[aria-pressed=true]{color:var(--accent)}
+nav button[aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--accent);border-radius:4px 4px 0 0}
+.intro{padding:28px 0 24px;gap:18px}
+h1{font-size:clamp(27px,2.8vw,36px);font-weight:720;letter-spacing:-1.25px;line-height:1.2;margin-bottom:6px}
+.intro p,.desc{color:var(--muted);text-wrap:pretty}
+h2{line-height:1.28;margin:12px 0 7px;font-size:clamp(22px,2vw,27px);letter-spacing:-.62px}
 h3{font-size:18px;letter-spacing:-.25px;line-height:1.38}
-.desc{color:var(--ink2);max-width:84ch}
-.io{margin:20px 0;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.title{font-size:12px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:5px;display:block}
-.io>div{border-top:1px solid var(--border);padding:12px 0 0}
-.check{border-radius:10px;background:#fff5e4;padding:12px 16px;color:#6f4b19;font-size:14px}
-.copyrow{margin-top:19px;margin-bottom:9px}
-.copyrow .title{margin:0}
-.btn{background:var(--accent);color:white;padding:9px 15px;border-radius:9px;font-size:14px;display:inline-flex;align-items:center;gap:8px}
-.btn:hover{background:#004f41}
-textarea{display:block;border:1px solid #d7e2da;background:#f6f9f6;width:100%;padding:13px 16px;border-radius:10px;resize:vertical;font-size:14px;line-height:1.6;min-height:82px}
+
+/* Mỗi ô chọn chừa riêng chỗ cho mũi tên. Trình duyệt vẫn điều khiển danh sách và bàn phím. */
+select{
+ -webkit-appearance:none;appearance:none;box-sizing:border-box;min-width:0;max-width:100%;height:42px;
+ background:#fff var(--arrow) no-repeat right 12px center;padding:0 40px 0 14px;border:1px solid #cbdad3;
+ border-radius:10px;line-height:1.4;font-size:14px;font-weight:550;color:var(--ink);cursor:pointer;
+ font-variant-numeric:tabular-nums;box-shadow:0 1px 2px #123a3005;
+}
+select:hover{border-color:#82aa9f;background-color:#fcfffd}
+select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px #12826724}
+option{background:#fff;color:var(--ink);font-weight:450}
+.period{flex:none;gap:10px;font-size:13px;font-weight:600;color:var(--muted)}
+.switcher{position:relative;gap:0;align-items:stretch;background:white;border:1px solid #cbdad3;border-radius:12px;box-shadow:var(--shadow);color:var(--ink);padding:3px}
+.switcher:focus-within{box-shadow:0 0 0 3px #13866820;border-color:#78ac9f}
+.switcher button{display:grid;place-items:center;border-radius:8px;width:36px;color:var(--muted)}
+.switcher button:hover:enabled,.switcher select:hover{background-color:var(--paper);color:var(--accent)}
+.switcher select{background-position:right 9px center;box-shadow:none;border:0;border-radius:8px;padding:0 31px 0 10px;height:38px;font-weight:650}
+.switcher select:focus,.switcher button:focus-visible{box-shadow:none;background-color:var(--tint);outline:2px solid var(--accent);outline-offset:-2px}
+.switcher i{width:1px;background:var(--border);align-self:center;height:19px;margin:0 2px}
+.switcher .icon{width:17px;height:17px}
+#month{width:8.4em}
+#year{width:6.2em}
+.scope-field{margin-top:16px;font-size:14px;font-weight:600}
+#scope{min-width:13em}
+#role-action{min-width:min(17em,100%)}
+.actionrow{background:#f1f7f4;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.actionrow label{font-size:14px;font-weight:600}
+@media(forced-colors:active){select{-webkit-appearance:auto;appearance:auto;background-image:none;padding-right:6px}.switcher select{padding-right:4px}select:focus{outline:2px solid Highlight}}
+
+/* Công việc và nội dung */
+main{min-height:460px}
+.layout{display:grid;grid-template-columns:276px minmax(0,1fr);gap:22px;align-items:start}
+aside,.box{border-radius:16px;background:white;border:1px solid var(--border);min-width:0;box-shadow:var(--shadow)}
+aside{padding:9px}
+.menu{display:grid;gap:2px}
+.step{display:flex;align-items:center;text-align:left;gap:12px;padding:11px 13px;border-radius:10px;width:100%;line-height:1.4;overflow-wrap:anywhere}
+.step .num{display:grid;place-items:center;color:#56776d;flex-shrink:0;font-size:13px;font-variant-numeric:tabular-nums;width:25px}
+.step .icon{width:20px;height:20px}
+small{font-weight:400;display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.step:hover{background:#f0f6f3}
+.step[aria-pressed=true]{background:#0b594b;color:white}
+.step[aria-pressed=true] small{color:#c4e6db}
+.step[aria-pressed=true] .num{color:#d0f8e9}
+.under{margin:7px 7px 0;padding:14px 5px 5px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.under b{color:var(--ink)}
+.box{padding:24px 28px}
+.pill,.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.pill{background:var(--tint);color:var(--accent);padding:4px 10px;border-radius:20px;font-size:12px}
+.tag{color:var(--muted);font-variant-numeric:tabular-nums}
+.tag .icon{width:16px;height:16px}
+.route{padding:11px 14px;display:flex;gap:10px;align-items:center;background:#f0f7f3;border-radius:10px;margin-top:12px;color:#1e6656}
+.where{min-width:0;color:#17584c;overflow-wrap:anywhere}
+.io{margin:19px 0;display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.io>div{color:var(--ink2);font-size:14px;line-height:1.58;text-wrap:pretty}
+.io>div+div{border-left:1px solid var(--border);padding-left:20px}
+.title{font-size:14px;font-weight:680;margin-bottom:5px;display:block;color:var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;border-radius:10px;background:#fff6e7;padding:12px 14px;color:#74501f;font-size:14px}
+.check .icon{width:17px;height:17px;margin-top:2px}
+.copyrow{margin-top:20px;margin-bottom:10px}
+.copyrow .title{margin:0;font-size:16px;letter-spacing:-.18px}
+.btn,.smallbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px}
+.btn{background:var(--accent);color:white;min-height:39px;padding:8px 14px;font-size:14px}
+.btn:hover{background:#00503f}
+.btn .icon{width:16px;height:16px}
+.smallbtn{border:1px solid #bbd4cb;color:var(--accent);padding:7px 12px;font-size:13px}
+.smallbtn:hover{background:var(--tint)}
+textarea{display:block;border:1px solid var(--border);background:#f8faf9;width:100%;padding:13px 16px;border-radius:10px;resize:vertical;font-size:14px;line-height:1.6;min-height:82px}
 .note{font-size:13px;color:var(--muted);margin-top:9px}
-.bar{border-top:1px solid var(--border);margin:26px 0 0;padding:17px 0 24px;gap:12px;font-size:13px;color:var(--muted)}
-.bar>div{display:flex;gap:18px}
+.bar{border-top:1px solid var(--border);margin:24px 0 0;padding:17px 0 24px;gap:12px;font-size:13px;color:var(--muted)}
+.bar>div{display:flex}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-.folder{display:grid;grid-template-columns:minmax(140px,2fr) minmax(0,3fr);padding:12px 0;border-bottom:1px solid var(--border);gap:13px}
-.folder:last-child{border:none}
-.folder code{font-weight:600;color:var(--accent);padding-top:3px}
-.folder .desc{font-size:14px}
-.subtitle{margin-bottom:20px;max-width:86ch;color:var(--ink2)}
-.cardlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.cardlist .box{padding:20px 23px}
-.cardlist .row{margin-bottom:10px}
-.cardlist .desc,.ex{font-size:14px}
-.smallbtn{border:1px solid #b6d2c3;color:var(--accent);padding:5px 10px;border-radius:8px;font-size:13px}
-summary{font-size:14px;color:var(--accent);font-weight:600;cursor:pointer;margin-top:9px}
+summary{font-size:14px;color:var(--accent);font-weight:600;cursor:pointer}
 details p{margin:10px 0 2px;font-size:14px}
 .ex{margin-top:12px;background:#f6f8f6;border-radius:8px;padding:12px}
-.hint{padding:14px 16px;background:#e1eee6;border-radius:10px;color:var(--ink);margin:16px 0}
+.hint{padding:14px 16px;background:#e1eee6;border-radius:10px;color:var(--ink);margin:16px 0;font-size:14px}
 ul,ol{padding-left:20px;margin:12px 0}
 li{margin:8px 0}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:15px 0}
-td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
-th{font-size:13px;background:#eef4ed}
-td:first-child,th:first-child{text-align:left}
-tr:last-child{font-weight:700}
+td,th{border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+th{font-size:13px}
 #toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);max-width:92%;width:max-content;background:var(--ink);color:#fff;padding:10px 16px;border-radius:9px;box-shadow:0 3px 18px #10292015;font-size:14px;z-index:2}
 #manual{display:none;position:fixed;bottom:12px;width:min(740px,96%);left:50%;transform:translateX(-50%);padding:19px;border:1px solid #598674;border-radius:12px;background:#fff;box-shadow:0 8px 56px #10383030;z-index:3}
 #manual .row{margin-bottom:10px}
-@media(max-width:900px){.wrap{padding:0 20px}.layout{grid-template-columns:223px minmax(0,1fr);gap:16px}.box{padding:21px}.step{gap:10px;padding:11px 9px;font-size:14px}.two{grid-template-columns:1fr}.io{grid-template-columns:1fr;gap:12px}}
-@media(max-width:720px){.wrap{padding:0 16px}.top{padding:18px 0 8px}.brand{font-size:10px;letter-spacing:.5px}.brand span{height:35px;width:46px}.period{font-size:13px;gap:6px}.period>span{display:none}.intro{padding:14px 0}.intro p{font-size:14px}.layout,.cardlist{grid-template-columns:1fr}nav{gap:16px;overflow:auto;margin-bottom:14px}nav button{font-size:13px;white-space:nowrap;margin:0}.menu{grid-template-columns:1fr 1fr;gap:5px}.step{font-size:13px;padding:8px;gap:8px}.num{width:24px;height:24px;border-radius:6px;font-size:11px}.step small{display:none}.box{padding:17px}.io{margin:14px 0}.folder{grid-template-columns:1fr;gap:4px}.bar{margin:18px 0 0}.check{padding:12px}textarea{font-size:16px}.title{font-size:11px}.btn{padding:7px 10px}}
-@media(max-width:380px){.brand b{display:none}.step{font-size:12px}.menu{gap:2px}nav{gap:12px}nav button{font-size:12px}.wrap{padding:0 10px}}
-@media print{.top,.intro,.bar{padding:4px 0}nav,.menu,button,.btn,.note,.bar>div{display:none!important}.layout,.two,.cardlist{display:block}.box{break-inside:avoid;margin-bottom:12px}.wrap{padding:0}body{background:white;font-size:12px}}
-
-.intro{padding:10px 0 15px}.top{padding-top:16px;padding-bottom:10px}
-.brand span{background:#143e35}.step[aria-pressed=true]{background:#143e35}.box{padding:23px 27px}
-.route{padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#edf5f1;border-radius:10px;margin-top:14px}
-.route code,.route b{color:#135744}.route code{font-weight:600}.route b{font-size:12px}
-.route>span{color:#42816b}.where{flex:1 1 100%;white-space:normal;overflow-wrap:anywhere}
-.io{margin:14px 0}.io>div{padding-top:10px}.copyrow{margin:14px 0 8px}
 input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0}
-#op{margin:13px 0 0;display:flex;align-items:center;gap:8px}
+#op{margin:16px 0 0;display:flex;align-items:center;gap:8px}
 #op label{cursor:pointer}
-#detail .extra{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
-.under{margin-top:16px;padding:13px 12px;border:1px solid #d0ddd2;border-radius:10px;font-size:13px;color:var(--muted)}
-.under b{color:var(--ink)}
+#detail .extra,#role-card .extra{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .guide{display:grid;gap:12px;margin-top:18px}.guide>div{border-top:1px solid var(--border);padding-top:14px}
 .tree{background:#edf5f1;color:#154e40;padding:16px 19px;white-space:pre;overflow:auto;border-radius:12px;font:14px/1.9 "SFMono-Regular",Consolas,monospace}
 .tree b{color:#005c4a}.tree strong{background:#c6e8d5;border-radius:4px}
-.box p code{font-size:13px}.period select{font:inherit;color:var(--ink);background:#fff;border:1px solid #cbd8cf;padding:8px;border-radius:9px}
-.period{gap:6px}.period>span{margin-right:7px}.inline{color:#006552;text-decoration:underline;text-underline-offset:3px}
-.pair{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}.hint{font-size:14px}
-@media(max-width:900px){.tree{font-size:13px}.under{display:none}}
-@media(max-width:720px){.intro{padding:11px 0}.box{padding:15px}.period>span{display:none}.period select{font-size:13px;padding:6px}.tree{font-size:12px;padding:12px 7px}.route{padding:10px}.brand{gap:5px}.brand b{font-size:9px}nav{gap:14px;margin-bottom:14px}.step{padding:9px 6px}.menu{gap:4px}.top{padding-bottom:4px}.row{gap:7px}.step[aria-pressed=true] .num{background:#cdf1db}.btn{font-size:13px}}
-@media(max-width:380px){.step{font-size:12px}.tree{font-size:11px}.step .num{width:21px;height:21px;font-size:10px}nav{gap:10px}}
+.pair{gap:8px;margin:14px 0 0}
 .dirbar{padding-bottom:17px;color:var(--ink2)}
 .dirbar b,.dirbar code{color:var(--ink)}
-.role{padding:12px 14px;min-height:55px}
+.role{min-height:51px}
 .role-pause{font-size:12px;color:#865400}
 .step[aria-pressed=true] .role-pause{color:#ffdaa5}
 .pill.paused{color:#805415;background:#fff3dd}
-.actionrow{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;background:#edf5f1;border-radius:10px;padding:12px 14px}
-.actionrow label{font-size:14px;font-weight:650}
-.actionrow select{max-width:100%;padding:8px;color:var(--ink);font:inherit;font-size:14px;border-radius:8px;border:1px solid #aac4b6;background:white}
 #role-card{overflow-wrap:anywhere}
-#role-card .extra{margin-top:18px;border-top:1px solid var(--border);padding-top:13px;font-size:13px}
+#role-card .extra{font-size:13px}
 #role-card .check{margin-bottom:12px}
 #storage details{margin-top:18px}
-@media(max-width:720px){.role{min-height:48px;padding:6px 7px}.actionrow select{width:100%}.dirbar{font-size:14px}nav{justify-content:space-between;gap:6px}nav button{font-size:12px}.dirbar .smallbtn{padding:6px 11px}.dirbar p{max-width:62%}}
-@media(max-width:365px){nav button{font-size:11px}.dirbar p{max-width:100%}.role{font-size:11.5px}}
+@media(max-width:980px){
+ .wrap{padding:0 22px}.layout{grid-template-columns:224px minmax(0,1fr);gap:16px}
+ .box{padding:21px}.step{gap:9px;padding:11px 8px;font-size:14px}.two{grid-template-columns:1fr}
+ .period>span{display:none}.tree{font-size:13px}.intro p{font-size:14px}.intro{padding:22px 0}
+ .io{grid-template-columns:1fr;gap:13px}.io>div+div{padding:0;border:0}
+}
+@media(max-width:760px){
+ .wrap{padding:0 16px}.top{min-height:58px}.brand b{display:none}.brand span{width:46px;height:34px;font-size:14px}
+ .intro{align-items:flex-start;flex-direction:column;padding:19px 0 16px;gap:13px}.intro p{font-size:14px}
+ h1{font-size:clamp(22px,6.6vw,29px);letter-spacing:-.85px}
+ .period{width:100%;justify-content:space-between}.period>span{display:block}
+ .switcher button{width:39px}.switcher select{height:39px;font-size:16px}
+ .layout{grid-template-columns:1fr;gap:14px}.box{padding:17px}.row{gap:7px}
+ nav{gap:16px}nav button{font-size:14px;padding:0 2px;gap:5px}
+ aside{padding:6px;border-radius:14px}.under{display:none}
+ .menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.step{font-size:14px;padding:10px 9px;gap:8px;min-height:44px}
+ .step .num{width:19px}.step .icon{width:18px;height:18px}.step small{display:none}
+ .io{margin:14px 0}.check{padding:11px}.btn{font-size:13px;padding:8px 12px}
+ .bar{margin:18px 0 0}.tree{font-size:12px;padding:12px 8px}
+ select,textarea{font-size:16px}.actionrow select{width:100%}
+ #role-action{min-width:0}.actionrow{padding:11px;margin-top:14px}.scope-field{gap:8px}
+ .dirbar{font-size:14px}.dirbar .smallbtn{padding:7px 11px}
+}
+@media(max-width:500px){
+ nav .icon{display:none}.period>span{display:none}.switcher{width:100%}
+ .switcher button{width:14%;flex-shrink:0}
+ #month,#year{flex:1 1 auto;min-width:0;padding-left:12px;background-position:right 9px center}
+ #month{width:38%}#year{width:30%}.switcher select{padding-right:30px}
+ .scope-field{align-items:stretch;flex-direction:column}.scope-field select{width:100%;min-width:0}
+ .step{padding:9px 7px;font-size:13px}.dirbar p{max-width:62%}.role{font-size:13px}
+ .copyrow{gap:8px}.copyrow .title{font-size:14px}
+ #role-action{font-size:16px}
+}
+@media(max-width:370px){
+ .wrap{padding:0 10px}.box{padding:15px}.tree{font-size:11px}.top{gap:8px}
+ nav{gap:12px}nav button{font-size:13px}.step{padding:7px 6px;font-size:12px;gap:5px}
+ .switcher button{width:12%}.switcher select{font-size:16px}
+ #month,#year{padding-left:8px;padding-right:28px;background-position:right 6px center}
+ .dirbar p{max-width:100%}.intro p,.note{font-size:13px}
+ .btn{font-size:12px;padding:8px 10px;gap:6px}.copyrow .title{font-size:13px}
+}
+@media print{
+ .top,.intro,.bar{padding:4px 0}nav,.menu,button,.btn,.note,.bar>div{display:none!important}
+ .layout,.two{display:block}.box{break-inside:avoid;margin-bottom:12px}.wrap{padding:0}body{background:white;font-size:12px}
+}
 /* Khung đọc tài liệu ngoại tuyến */
 .bar>div{flex-wrap:wrap;gap:8px 18px}
 .bar button,.doc-body button{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:500;text-align:left}
@@ -144,6 +203,10 @@ html:has(#reader[open]){overflow:hidden}
 .doc-body h3{margin:24px 0 9px;font-size:19px}
 .doc-body h4{margin:19px 0 6px;font-size:16px}
 .doc-body p{margin:10px 0;color:#334e48}
+.column-tools{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.doc-body .column-tools button{background:#fff;text-decoration:none}
+.doc-body .column-tools button:hover{background:var(--tint)}
+.doc-body .column-headings{white-space:pre-wrap;tab-size:3;font-family:inherit;font-size:14px;line-height:1.8;overflow-wrap:anywhere;background:#f1f6f3;border-radius:9px;padding:12px 16px;user-select:all}
 .doc-body blockquote{background:#eff8f2;border-left:3px solid #49816c;margin:15px 0;padding:12px 18px;border-radius:0 10px 10px 0}
 .doc-body ol,.doc-body ul{padding-left:24px}
 .doc-body li::marker{font-weight:700;color:var(--accent)}
@@ -174,16 +237,53 @@ html:has(#reader[open]){overflow:hidden}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<div class="top">
-<div class="brand"><span>C&amp;B</span><b>Sổ tay thực hành</b></div>
-<div class="period"><span>Kỳ làm việc</span><select id="month" aria-label="Chọn tháng"></select><select id="year" aria-label="Chọn năm"></select></div>
-</div>
-<div class="intro"><div><h1>Trợ lý công lương &amp; BHXH</h1><p>Chọn tháng và công việc, rồi sao chép câu lệnh vào Codex.</p></div>
-</div>
-<nav aria-label="Nội dung"><button data-tab="0">Quy trình</button><button data-tab="1">Thư mục</button><button data-tab="4">Trợ lý</button><button data-tab="2">Mẫu cột</button></nav>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="ic-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="ic-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="ic-calendar" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 3v4m8-4v4M3 10h18M8 15h3"/></symbol>
+<symbol id="ic-copy" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm6-3q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/></symbol>
+<symbol id="ic-process" viewBox="0 0 24 24"><path d="M10 6h11m-11 6h11m-11 6h11M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></symbol>
+<symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></symbol>
+<symbol id="ic-people" viewBox="0 0 24 24"><path d="M9 4a3.5 3.5 0 1 0 .01 0ZM2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 4a3.5 3.5 0 0 1 0 7m2 2a5 5 0 0 1 4 5v2"/></symbol>
+<symbol id="ic-sheet" viewBox="0 0 24 24"><path d="M5 3h10l4 4v12q0 2-2 2H6q-2 0-2-2V5q0-2 1-2Zm9 0v5h5m-11 4h7m0 4H8m3.5-4v4"/></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .01 0ZM12 7v5l3 2"/></symbol>
+<symbol id="ic-wallet" viewBox="0 0 24 24"><path d="M19 8V4L5 6a2 2 0 0 0-2 2v10q0 2 2 2h14q2 0 2-2V9H5m16 4h-5a1.5 1.5 0 0 0 0 3h5"/></symbol>
+<symbol id="ic-compare" viewBox="0 0 24 24"><path d="M3 6h18M7 6l-4 8h8L7 6Zm10 0-4 8h8l-4-8ZM12 3v17m-5 0h10"/></symbol>
+<symbol id="ic-approve" viewBox="0 0 24 24"><path d="M20 11v8q0 2-2 2H6q-2 0-2-2V7q0-2 2-2h2m8 0h2m-10-2h8v4H8Zm0 11 3 3 6-6"/></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 6 8 9 8-3 8-9V6ZM9 12l2 2 4-4"/></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></symbol>
+<symbol id="ic-info" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .01 0ZM12 11v5m0-9v.35"/></symbol>
+<symbol id="ic-settings" viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M16 5a2 2 0 1 0 .01 0ZM8 15a2 2 0 1 0 .01 0Z"/></symbol>
+</defs></svg>
+<header class="masthead">
+ <div class="top wrap">
+  <div class="brand"><span>C&amp;B</span><b>Sổ tay thực hành</b></div>
+  <nav aria-label="Nội dung">
+   <button data-tab="0"><svg aria-hidden="true" class="icon"><use href="#ic-process"></use></svg>Quy trình</button>
+   <button data-tab="1"><svg aria-hidden="true" class="icon"><use href="#ic-folder"></use></svg>Thư mục</button>
+   <button data-tab="4"><svg aria-hidden="true" class="icon"><use href="#ic-people"></use></svg>Trợ lý</button>
+  </nav>
+ </div>
 </header>
+<div class="wrap">
+<section class="intro" aria-labelledby="page-title">
+ <div>
+  <h1 id="page-title">Trợ lý công lương &amp; BHXH</h1>
+  <p>Chọn tháng và công việc, rồi sao chép câu lệnh vào Codex.</p>
+ </div>
+ <div class="period" role="group" aria-label="Kỳ làm việc">
+  <span>Kỳ làm việc</span>
+  <div class="switcher">
+   <button id="prev-month" type="button" aria-label="Tháng trước" title="Tháng trước"><svg aria-hidden="true" class="icon"><use href="#ic-left"></use></svg></button>
+   <i aria-hidden="true"></i>
+   <select id="month" aria-label="Chọn tháng"></select>
+   <i aria-hidden="true"></i>
+   <select id="year" aria-label="Chọn năm"></select>
+   <i aria-hidden="true"></i>
+   <button id="next-month" type="button" aria-label="Tháng sau" title="Tháng sau"><svg aria-hidden="true" class="icon"><use href="#ic-right"></use></svg></button>
+  </div>
+ </div>
+</section>
 <main id="view"><noscript>Bật JavaScript để chọn kỳ hoặc xem README.md để đọc hướng dẫn.</noscript></main>
 <footer class="bar">
 <span>Trang chỉ hiển thị hướng dẫn. Mọi thao tác với file đều thực hiện qua Codex.</span>
@@ -326,6 +426,32 @@ html:has(#reader[open]){overflow:hidden}
 <li>Cách chọn trợ lý có trong hướng dẫn chung. <button type="button" data-open="roles">Quản lý trợ lý</button> cập nhật các hồ sơ trong 04_Tro_ly, bảng điều phối và giao diện từ cùng danh mục. Các cấu hình ở <code>.codex/agents</code> và các skill ở <code>.agents/skills</code>.</li>
 <li>Trang HTML chỉ giúp xem hướng dẫn và sao chép câu lệnh. Trang không đọc file, tạo thư mục hay tự nộp hồ sơ. Hãy dán câu lệnh vào Codex để thực hiện.</li>
 </ul>
+</template>
+<template id="doc-columns">
+<h2>Tiêu đề Excel tùy chọn</h2>
+<p>Nếu đã có file, bạn có thể giữ nguyên cấu trúc. Khi cần lập bảng mới, sao chép dòng tiêu đề tương ứng dưới đây vào ô A1 của trang trống. Mỗi cột cách nhau bằng tab. Đặt cột mã ở dạng Text trước khi nhập để giữ số 0 đầu.</p>
+<h3>1. Nguồn kỳ lương · Nguon</h3>
+<p>02_Tinh_luong · một dòng cho mỗi phiên bản tệp.</p>
+<pre class="tree">Kỳ	Mã nguồn	Tên tệp	Phiên bản	Sheet	Ngày chốt dữ liệu	Số dòng chi tiết	Số mã nhân viên	Tổng kiểm tra	Đơn vị	Người gửi	Tình trạng	Đường dẫn</pre>
+<h3>2. Ngoại lệ · Ngoai_le</h3>
+<p>02_Tinh_luong · một dòng cho mỗi vấn đề.</p>
+<pre class="tree">Mã lỗi	Kỳ	Mã NV giả	Bước	Tệp và phiên bản	Sheet và dòng	Mô tả	Ảnh hưởng	Trạng thái	Người xử lý	Hạn nội bộ	Cách giải quyết	Bằng chứng	Bước chạy lại</pre>
+<h3>3. Phê duyệt · Duyet</h3>
+<p>02_Tinh_luong · một dòng cho mỗi quyết định.</p>
+<pre class="tree">Kỳ	Phạm vi	Bước	Tên tệp	Phiên bản	Trạng thái	Người duyệt	Ngày giờ duyệt	Bằng chứng	Bản thay thế	Ghi chú</pre>
+<h3>4. Văn bản pháp luật · Van_ban</h3>
+<p>01_Phap_luat · một dòng cho mỗi quy định và giai đoạn hiệu lực.</p>
+<pre class="tree">Mã quy định	Chủ đề	Số ký hiệu	Cơ quan	Điều khoản điểm	Đối tượng	Ban hành	Hiệu lực từ	Hiệu lực đến	Sửa đổi hoặc thay thế	Chuyển tiếp	Tệp và trang	URL chính thức	Kiểm tra ngày	Tình trạng xác minh</pre>
+<h3>5. Biến động BHXH · Ho_so_BH</h3>
+<p>02_BHXH · một dòng cho mỗi sự kiện, giữ cùng mã qua các tháng.</p>
+<pre class="tree">Mã hồ sơ	Mã NV giả	Nghiệp vụ	Loại BH	Ngày phát sinh	Ngày hiệu lực	Hồ sơ thiếu	Căn cứ hạn	Hạn đã xác minh	Người xử lý	Trạng thái	Ngày nộp	Mã biên nhận	Ngày kết quả	Kết quả	Kỳ ảnh hưởng	Xác nhận xử lý lương	Nguồn</pre>
+<h3>6. Công theo ca · Cong_ca</h3>
+<p>01_Cham_cong · một dòng cho mỗi ca, thời gian ra vào gồm ngày và giờ.</p>
+<pre class="tree">Kỳ	Mã NV giả	Ngày quy ca	Mã ca	Vào thực tế	Ra thực tế	Phút nghỉ	Giờ thường	Giờ đêm trong tổng giờ	Mã nghỉ	OT duyệt theo loại	OT chờ duyệt	Mã ngoại lệ	Chứng từ	Nguồn	Phiên bản</pre>
+<h3>7. Đối soát lương · Doi_soat</h3>
+<p>02_Tinh_luong · một dòng cho mỗi người và mã khoản, chỉ lưu trong vùng hạn chế.</p>
+<pre class="tree">Kỳ	Mã NV giả	Mã khoản	Đơn vị	Tính lại từ nguồn	Bảng nháp	Chênh nháp trừ tính lại	Kỳ trước	Chênh so kỳ trước	Giải trình	Người xử lý	Tình trạng	Tệp và phiên bản	Bằng chứng</pre>
+<p>Mẫu chỉ là tiêu đề, chưa có công thức. Với các cột giờ làm thêm, phân biệt loại và đơn vị. Đừng cộng lại tổng với các dòng thành phần. Giữ các bảng có mức độ bảo mật khác nhau trong phạm vi được phép.</p>
 </template>
 <template id="doc-rules">
 <h2>Phiếu thiết lập quy tắc công ty</h2>
@@ -474,11 +600,13 @@ html:has(#reader[open]){overflow:hidden}
 <!-- /cb:tro-ly -->
 <script>
 "use strict";
-const config={"tables":[["Nguồn kỳ lương","02_Tinh_luong · một dòng cho mỗi phiên bản tệp","Kỳ|Mã nguồn|Tên tệp|Phiên bản|Sheet|Ngày chốt dữ liệu|Số dòng chi tiết|Số mã nhân viên|Tổng kiểm tra|Đơn vị|Người gửi|Tình trạng|Đường dẫn"],["Ngoại lệ","02_Tinh_luong · một dòng cho mỗi vấn đề","Mã lỗi|Kỳ|Mã NV giả|Bước|Tệp và phiên bản|Sheet và dòng|Mô tả|Ảnh hưởng|Trạng thái|Người xử lý|Hạn nội bộ|Cách giải quyết|Bằng chứng|Bước chạy lại"],["Phê duyệt","02_Tinh_luong · một dòng cho mỗi quyết định","Kỳ|Phạm vi|Bước|Tên tệp|Phiên bản|Trạng thái|Người duyệt|Ngày giờ duyệt|Bằng chứng|Bản thay thế|Ghi chú"],["Văn bản pháp luật","01_Phap_luat · một dòng cho mỗi quy định và giai đoạn hiệu lực","Mã quy định|Chủ đề|Số ký hiệu|Cơ quan|Điều khoản điểm|Đối tượng|Ban hành|Hiệu lực từ|Hiệu lực đến|Sửa đổi hoặc thay thế|Chuyển tiếp|Tệp và trang|URL chính thức|Kiểm tra ngày|Tình trạng xác minh"],["Biến động BHXH","02_BHXH · một dòng cho mỗi sự kiện, giữ cùng mã qua các tháng","Mã hồ sơ|Mã NV giả|Nghiệp vụ|Loại BH|Ngày phát sinh|Ngày hiệu lực|Hồ sơ thiếu|Căn cứ hạn|Hạn đã xác minh|Người xử lý|Trạng thái|Ngày nộp|Mã biên nhận|Ngày kết quả|Kết quả|Kỳ ảnh hưởng|Xác nhận xử lý lương|Nguồn"],["Công theo ca","01_Cham_cong · một dòng cho mỗi ca, thời gian ra vào gồm ngày và giờ","Kỳ|Mã NV giả|Ngày quy ca|Mã ca|Vào thực tế|Ra thực tế|Phút nghỉ|Giờ thường|Giờ đêm trong tổng giờ|Mã nghỉ|OT duyệt theo loại|OT chờ duyệt|Mã ngoại lệ|Chứng từ|Nguồn|Phiên bản"],["Đối soát lương","02_Tinh_luong · một dòng cho mỗi người và mã khoản, chỉ lưu trong vùng hạn chế","Kỳ|Mã NV giả|Mã khoản|Đơn vị|Tính lại từ nguồn|Bảng nháp|Chênh nháp trừ tính lại|Kỳ trước|Chênh so kỳ trước|Giải trình|Người xử lý|Tình trạng|Tệp và phiên bản|Bằng chứng"]],"flows":[["Xem file của tôi","Lần đầu sử dụng","Nhận diện file Excel của bạn","cb-excel","Giữ nguyên tên file, tên sheet và công thức. Bạn có thể dùng một file nhiều sheet hoặc nhiều file theo phòng ban.","Đặt file chấm công vào thư mục công và file lương vào thư mục lương. Chỉ dùng dữ liệu được phép xử lý.","Bảng mô tả từng file, vai trò của sheet, cột mã, đơn vị và những chỗ cần bạn xác nhận.","Nếu cùng một file chứa cả công và lương, đặt trong thư mục lương và chỉ rõ sheet được phép đọc.","Hãy xem các file Excel tôi đã cho phép trong {D}/01_Cham_cong và {D}/02_Tinh_luong. Cho tôi biết mỗi file, sheet dùng để làm gì, kỳ dữ liệu, khóa ghép, đơn vị và các bảng có thể trùng nhau. Hỏi gộp các điểm cần xác nhận. Chỉ báo cáo, chưa tính hoặc sửa file.","both"],["Mở tháng mới","Mỗi tháng một lần","Tạo hai thư mục công và lương","cb-dieu-phoi","Chọn tháng ở đầu trang. Codex sẽ tạo phần còn thiếu khi bạn dán và gửi câu lệnh. Bạn cũng có thể tự tạo thư mục trong Finder.","Tháng cần mở. Không cần lấy file lương cũ để tạo thư mục mới.","Hai thư mục 01_Cham_cong và 02_Tinh_luong nằm cạnh nhau trong cùng một tháng.","Tháng đã có sẽ được giữ nguyên. Nếu cần lưu chứng từ BHXH theo tháng, chọn thêm tùy chọn bên dưới.","Tạo thư mục công lương tháng {V} tại {D} gồm 01_Cham_cong và 02_Tinh_luong. Chỉ tạo thư mục còn thiếu. Không sao chép dữ liệu cũ và không tạo file Excel mẫu.","both"],["Tổng hợp công","Cuối kỳ công","Rà công, nghỉ phép và tăng ca","cb-cham-cong","Trợ lý đối chiếu những gì có trong file thực tế. Bạn có thể chỉ yêu cầu tìm người quên chấm công trước khi tổng hợp công.","Dữ liệu công được phép đọc. Nếu có, dùng lịch ca, đơn nghỉ, quy tắc và xác nhận làm thêm của công ty.","Công theo mã, các lượt thiếu, ca trùng, giờ làm thêm đã duyệt và đang chờ.","Xác nhận ngoại lệ và đúng phiên bản bảng công trước khi tính lương.","Tổng hợp công tháng {V} từ {D}/01_Cham_cong theo quy tắc đã xác nhận. Tách ca trùng, thiếu giờ vào ra, nghỉ trùng công và giờ tăng ca chưa duyệt. Nếu đủ dữ liệu, tạo bản chờ duyệt mới tại cùng thư mục. Giữ nguyên file nguồn.","cong"],["Tính lương nháp","Khi đã duyệt công","Lập bản lương để kiểm tra","cb-tinh-luong","Dùng mẫu và công thức đã duyệt của công ty. Mỗi phiên bản bảng lương phải truy được về đúng bảng công và dữ liệu sử dụng.","Bảng công đã duyệt, thông tin lương, khoản phát sinh, dữ liệu bảo hiểm và quy tắc có hiệu lực.","Bản nháp mới trong thư mục lương. Những trường hợp thiếu dữ liệu được liệt kê riêng.","Chưa đủ căn cứ thì giữ lại phần chưa tính. Không lấy mặc định từ tháng trước.","Tính lương nháp tháng {V} trong {D}. Dùng công đã duyệt, phần BHXH đã xác nhận và công thức công ty áp dụng cho kỳ này. Báo các điểm còn thiếu. Nếu đủ căn cứ, lưu bản mới trong 02_Tinh_luong. Không sửa file gốc hoặc thực hiện thanh toán.","luong"],["Đối soát lương","Trước khi trình","Tìm chênh lệch theo người và khoản","cb-doi-soat","Kiểm cả chênh lệch từng người và tổng quỹ lương. Hai sai lệch trái dấu có thể triệt tiêu khi cộng tổng.","Bản lương nháp, nguồn đã duyệt và bản lương kỳ trước nếu có.","Danh sách chênh lệch có căn cứ, lý do và các mục cần người lập kiểm tra lại.","Nếu thiếu kỳ trước, vẫn có thể kiểm với nguồn trong kỳ và ghi rõ giới hạn.","Đối soát bảng lương tháng {V} trong {D}/02_Tinh_luong với công và nguồn đã duyệt. So với bản đã chốt trong {P}/02_Tinh_luong nếu có. Kiểm chênh lệch từng người, từng khoản, cả các lỗi bù trừ. Không sửa bảng lương.","compare"],["Trình duyệt","Kết thúc tháng","Rà lại trước khi chốt","cb-dieu-phoi","Người được phân quyền duyệt chi và bảo vệ bản cuối. Giữ lịch sử, tách riêng điều chỉnh nếu có kết quả muộn.","Bản chính xác cần duyệt, kết quả đối soát và các xác nhận theo quy trình công ty.","Danh sách việc đã xong, còn chờ và phiên bản cần trình.","Chỉ chia sẻ đúng phạm vi đã được phép. Khi chuyển công cho bộ phận khác, kiểm tra cả sheet ẩn và liên kết có chứa lương.","Kiểm tra kỳ {V} tại {D}. Tóm tắt bản công, lương, kết quả đối soát, xác nhận còn thiếu và việc chuyển sang tháng sau. Chỉ báo cáo, không tự duyệt, gửi file hoặc chuyển tiền.","luong"],["Theo dõi BHXH","Hằng ngày","Theo hồ sơ xuyên tháng","cb-bhxh","Đặt sổ chung đang dùng ngay dưới 02_BHXH. Chứng từ phát sinh để trong thư mục tháng. Hồ sơ chưa xong tiếp tục dùng mã cũ.","Sổ sự kiện nếu có, chứng từ tháng này và biến động được phép xem.","Hồ sơ cần bổ sung, tình trạng xử lý, hạn có căn cứ và ảnh hưởng đến lương.","Không cần tạo sổ theo tên mẫu. Chỉ ghi đã nộp hoặc đã có kết quả khi có chứng cứ.","Rà soát hồ sơ tháng {V} trong 02_BHXH/{M} và các hồ sơ còn mở ở sổ chung trong 02_BHXH nếu có. Nêu việc cần bổ sung, hạn có căn cứ, nội dung cần xác nhận cho lương. Không tự cập nhật hồ sơ gốc hoặc khai nộp.","bhxh"],["Tra pháp luật","Khi có vướng mắc","Tra quy định theo ngày phát sinh","cb-phap-ly","Lưu văn bản theo chủ đề. Tách quy định pháp luật và chính sách của doanh nghiệp. Tình huống tra cứu chỉ cần các dữ kiện đã bỏ định danh.","Câu hỏi cụ thể, ngày phát sinh, đối tượng và văn bản liên quan.","Trích dẫn điều, khoản, trang, mốc hiệu lực và điểm chưa đủ căn cứ.","Thay thông tin trong ngoặc vuông trước khi gửi. Không đưa tên hoặc mã số cá nhân vào câu hỏi.","Tra trong 01_Phap_luat giúp tôi về [tình huống đã bỏ định danh] phát sinh ngày [ngày cụ thể] thuộc tháng {V}. Nêu văn bản, điều khoản, hiệu lực, sửa đổi và phần chưa xác minh. Không tự sửa quy tắc công ty.","law"]],"sheets":["Nguon","Ngoai_le","Duyet","Van_ban","Ho_so_BH","Cong_ca","Doi_soat"],"folders":[["01_Phap_luat/","Nơi lưu văn bản gốc. Chọn nhóm Lao_dong, BHXH hoặc Thue_TNCN theo chủ đề."],["02_BHXH/","Giữ sổ theo dõi chung ở đây. Hồ sơ và kết quả từng tháng có thể lưu trong thư mục riêng."],["03_Cong_Luong/","Mỗi tháng một thư mục. Tách file công và lương để dễ tìm và giới hạn người được xem lương."]],"remember":"Hãy lưu cách đọc file tôi vừa xác nhận vào 03_Cong_Luong/Quy_uoc.md để dùng cho tháng sau. Chỉ ghi đặc điểm cấu trúc, khóa, đơn vị, quy tắc chống trùng và phạm vi áp dụng. Không lưu thông tin nhân viên hay số tiền. Khi mẫu thay đổi, hãy báo tôi phần cần xác nhận lại."};
-
+const config={"flows":[["Xem file của tôi","Lần đầu sử dụng","Nhận diện file Excel của bạn","cb-excel","Giữ nguyên tên file, tên sheet và công thức. Bạn có thể dùng một file nhiều sheet hoặc nhiều file theo phòng ban.","Đặt file chấm công vào thư mục công và file lương vào thư mục lương. Chỉ dùng dữ liệu được phép xử lý.","Bảng mô tả từng file, vai trò của sheet, cột mã, đơn vị và những chỗ cần bạn xác nhận.","Nếu cùng một file chứa cả công và lương, đặt trong thư mục lương và chỉ rõ sheet được phép đọc.","Hãy xem các file Excel tôi đã cho phép trong {D}/01_Cham_cong và {D}/02_Tinh_luong. Cho tôi biết mỗi file, sheet dùng để làm gì, kỳ dữ liệu, khóa ghép, đơn vị và các bảng có thể trùng nhau. Hỏi gộp các điểm cần xác nhận. Chỉ báo cáo, chưa tính hoặc sửa file.","both"],["Mở tháng mới","Mỗi tháng một lần","Tạo hai thư mục công và lương","cb-dieu-phoi","Chọn tháng ở đầu trang. Codex sẽ tạo phần còn thiếu khi bạn dán và gửi câu lệnh. Bạn cũng có thể tự tạo thư mục trong Finder.","Tháng cần mở. Không cần lấy file lương cũ để tạo thư mục mới.","Hai thư mục 01_Cham_cong và 02_Tinh_luong nằm cạnh nhau trong cùng một tháng.","Tháng đã có sẽ được giữ nguyên. Nếu cần lưu chứng từ BHXH theo tháng, chọn thêm tùy chọn bên dưới.","Tạo thư mục công lương tháng {V} tại {D} gồm 01_Cham_cong và 02_Tinh_luong. Chỉ tạo thư mục còn thiếu. Không sao chép dữ liệu cũ và không tạo file Excel mẫu.","both"],["Tổng hợp công","Cuối kỳ công","Rà công, nghỉ phép và tăng ca","cb-cham-cong","Trợ lý đối chiếu những gì có trong file thực tế. Bạn có thể chỉ yêu cầu tìm người quên chấm công trước khi tổng hợp công.","Dữ liệu công được phép đọc. Nếu có, dùng lịch ca, đơn nghỉ, quy tắc và xác nhận làm thêm của công ty.","Công theo mã, các lượt thiếu, ca trùng, giờ làm thêm đã duyệt và đang chờ.","Xác nhận ngoại lệ và đúng phiên bản bảng công trước khi tính lương.","Tổng hợp công tháng {V} từ {D}/01_Cham_cong theo quy tắc đã xác nhận. Tách ca trùng, thiếu giờ vào ra, nghỉ trùng công và giờ tăng ca chưa duyệt. Nếu đủ dữ liệu, tạo bản chờ duyệt mới tại cùng thư mục. Giữ nguyên file nguồn.","cong"],["Tính lương nháp","Khi đã duyệt công","Lập bản lương để kiểm tra","cb-tinh-luong","Dùng mẫu và công thức đã duyệt của công ty. Mỗi phiên bản bảng lương phải truy được về đúng bảng công và dữ liệu sử dụng.","Bảng công đã duyệt, thông tin lương, khoản phát sinh, dữ liệu bảo hiểm và quy tắc có hiệu lực.","Bản nháp mới trong thư mục lương. Những trường hợp thiếu dữ liệu được liệt kê riêng.","Chưa đủ căn cứ thì giữ lại phần chưa tính. Không lấy mặc định từ tháng trước.","Tính lương nháp tháng {V} trong {D}. Dùng công đã duyệt, phần BHXH đã xác nhận và công thức công ty áp dụng cho kỳ này. Báo các điểm còn thiếu. Nếu đủ căn cứ, lưu bản mới trong 02_Tinh_luong. Không sửa file gốc hoặc thực hiện thanh toán.","luong"],["Đối soát lương","Trước khi trình","Tìm chênh lệch theo người và khoản","cb-doi-soat","Kiểm cả chênh lệch từng người và tổng quỹ lương. Hai sai lệch trái dấu có thể triệt tiêu khi cộng tổng.","Bản lương nháp, nguồn đã duyệt và bản lương kỳ trước nếu có.","Danh sách chênh lệch có căn cứ, lý do và các mục cần người lập kiểm tra lại.","Nếu thiếu kỳ trước, vẫn có thể kiểm với nguồn trong kỳ và ghi rõ giới hạn.","Đối soát bảng lương tháng {V} trong {D}/02_Tinh_luong với công và nguồn đã duyệt. So với bản đã chốt trong {P}/02_Tinh_luong nếu có. Kiểm chênh lệch từng người, từng khoản, cả các lỗi bù trừ. Không sửa bảng lương.","compare"],["Trình duyệt","Kết thúc tháng","Rà lại trước khi chốt","cb-dieu-phoi","Người được phân quyền duyệt chi và bảo vệ bản cuối. Giữ lịch sử, tách riêng điều chỉnh nếu có kết quả muộn.","Bản chính xác cần duyệt, kết quả đối soát và các xác nhận theo quy trình công ty.","Danh sách việc đã xong, còn chờ và phiên bản cần trình.","Chỉ chia sẻ đúng phạm vi đã được phép. Khi chuyển công cho bộ phận khác, kiểm tra cả sheet ẩn và liên kết có chứa lương.","Kiểm tra kỳ {V} tại {D}. Tóm tắt bản công, lương, kết quả đối soát, xác nhận còn thiếu và việc chuyển sang tháng sau. Chỉ báo cáo, không tự duyệt, gửi file hoặc chuyển tiền.","luong"],["Theo dõi BHXH","Hằng ngày","Theo hồ sơ xuyên tháng","cb-bhxh","Đặt sổ chung đang dùng ngay dưới 02_BHXH. Chứng từ phát sinh để trong thư mục tháng. Hồ sơ chưa xong tiếp tục dùng mã cũ.","Sổ sự kiện nếu có, chứng từ tháng này và biến động được phép xem.","Hồ sơ cần bổ sung, tình trạng xử lý, hạn có căn cứ và ảnh hưởng đến lương.","Không cần tạo sổ theo tên mẫu. Chỉ ghi đã nộp hoặc đã có kết quả khi có chứng cứ.","Rà soát hồ sơ tháng {V} trong 02_BHXH/{M} và các hồ sơ còn mở ở sổ chung trong 02_BHXH nếu có. Nêu việc cần bổ sung, hạn có căn cứ, nội dung cần xác nhận cho lương. Không tự cập nhật hồ sơ gốc hoặc khai nộp.","bhxh"],["Tra pháp luật","Khi có vướng mắc","Tra quy định theo ngày phát sinh","cb-phap-ly","Lưu văn bản theo chủ đề. Tách quy định pháp luật và chính sách của doanh nghiệp. Tình huống tra cứu chỉ cần các dữ kiện đã bỏ định danh.","Câu hỏi cụ thể, ngày phát sinh, đối tượng và văn bản liên quan.","Trích dẫn điều, khoản, trang, mốc hiệu lực và điểm chưa đủ căn cứ.","Thay thông tin trong ngoặc vuông trước khi gửi. Không đưa tên hoặc mã số cá nhân vào câu hỏi.","Tra trong 01_Phap_luat giúp tôi về [tình huống đã bỏ định danh] phát sinh ngày [ngày cụ thể] thuộc tháng {V}. Nêu văn bản, điều khoản, hiệu lực, sửa đổi và phần chưa xác minh. Không tự sửa quy tắc công ty.","law"]],"folders":[["01_Phap_luat/","Nơi lưu văn bản gốc. Chọn nhóm Lao_dong, BHXH hoặc Thue_TNCN theo chủ đề."],["02_BHXH/","Giữ sổ theo dõi chung ở đây. Hồ sơ và kết quả từng tháng có thể lưu trong thư mục riêng."],["03_Cong_Luong/","Mỗi tháng một thư mục. Tách file công và lương để dễ tìm và giới hạn người được xem lương."]],"remember":"Hãy lưu cách đọc file tôi vừa xác nhận vào 03_Cong_Luong/Quy_uoc.md để dùng cho tháng sau. Chỉ ghi đặc điểm cấu trúc, khóa, đơn vị, quy tắc chống trùng và phạm vi áp dụng. Không lưu thông tin nhân viên hay số tiền. Khi mẫu thay đổi, hãy báo tôi phần cần xác nhận lại."};
 const el=id=>document.getElementById(id), view=el('view'), month=el('month'),year=el('year');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const {flows,tables,sheets}=config;
+function icon(name){return '<svg aria-hidden="true" class="icon"><use href="#ic-'+name+'"></use></svg>'}
+const workIcons=['sheet','calendar','clock','wallet','compare','approve','shield','book']
+const roleIcons={'cb-quan-ly-agent':'settings','cb-dieu-phoi':'process','cb-excel':'sheet','cb-cham-cong':'clock','cb-bhxh':'shield','cb-phap-ly':'book','cb-tinh-luong':'wallet','cb-doi-soat':'compare'}
+const {flows}=config;
 let tab=0,step=0,timer,addBH=false,mode='both',lastFocus=null;
 function period(){return year.value+'-'+month.value}
 function path(){return '03_Cong_Luong/'+period()}
@@ -491,7 +619,7 @@ async function copy(value,msg){
 }
 function closeClip(){el('manual').style.display='none';if(lastFocus?.isConnected)lastFocus.focus();lastFocus=null}
 function promptBox(value){
- return '<div class="copyrow"><span class="title">Câu lệnh cho Codex</span><button class="btn" id="copy" onclick="copy(el(\'prompt\').value,\'Đã sao chép. Dán vào Codex để dùng.\')">Sao chép lệnh</button></div>'+
+ return '<div class="copyrow"><span class="title">Câu lệnh cho Codex</span><button class="btn" id="copy" onclick="copy(el(\'prompt\').value,\'Đã sao chép. Dán vào Codex để dùng.\')">'+icon('copy')+'Sao chép lệnh</button></div>'+
  '<textarea readonly aria-label="Câu lệnh" id="prompt" rows="3">'+esc(value)+'</textarea>'+
  '<p class="note">Mở dự án <b>c&amp;b-work</b> trong Codex rồi dán lệnh vào ô trò chuyện. Bạn có thể sửa lại trước khi gửi.</p>'
 }
@@ -501,7 +629,7 @@ function resizePrompt(){
 function route(kind){
  const map={both:'{D}/  →  01_Cham_cong  ·  02_Tinh_luong',cong:'{D}/01_Cham_cong',luong:'{D}/02_Tinh_luong',compare:'{D}  ↔  {P}',bhxh:'02_BHXH/  ·  02_BHXH/{M}',law:'01_Phap_luat/  ·  Lao_dong, BHXH, Thue_TNCN'}
  if(step===1&&addBH)map.both+='  ·  02_BHXH/{M}'
- return '<div class="route"><code class="where">'+fill(map[kind])+'</code></div>'
+ return '<div class="route">'+icon('folder')+'<code class="where">'+fill(map[kind])+'</code></div>'
 }
 function promptNow(){
  let s=flows[step][8]
@@ -527,7 +655,7 @@ let selectedRole=manager,selectedAction='example'
 
 function commandsFor(a){
  const commands=[]
- if(a.status==='active')commands.push(['example',a.id===manager?'Xem danh sách và kiểm tra trùng':'Giao việc',fill(a.example)])
+ if(a.status==='active')commands.push(['example',a.id===manager?'Rà danh sách trợ lý':'Giao việc',fill(a.example)])
  if(a.id===manager){
    commands.push(['new','Thêm trợ lý','Tôi muốn tạo trợ lý [tên] phụ trách [nhiệm vụ], chỉ dùng [nguồn được phép]. Kiểm tra nhiệm vụ trùng và đề xuất quy tắc, đầu ra trước khi tạo.'])
    commands.push(['audit','Kiểm tra cấu hình','Kiểm tra các trợ lý trong dự án. Báo nhiệm vụ có thể trùng, cấu hình thiếu và hướng dẫn chưa đồng bộ. Chỉ báo cáo.'])
@@ -567,7 +695,7 @@ function showRole(id,action){
 
 function showDirectory(){
  const archived=assistants.filter(a=>a.status==='archived')
- const menu=roles.map((a,i)=>'<button class="step role" data-role="'+a.id+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span>'+esc(a.title)+(a.status==='paused'?'<br><span class="role-pause">Tạm ngưng</span>':'')+'</span></button>').join('')
+ const menu=roles.map((a,i)=>'<button class="step role" data-role="'+a.id+'"><span class="num">'+icon(roleIcons[a.id]||'people')+'</span><span>'+esc(a.title)+(a.status==='paused'?'<br><span class="role-pause">Tạm ngưng</span>':'')+'</span></button>').join('')
  view.innerHTML='<div class="row dirbar"><p><b>'+roles.length+' trợ lý</b> trong <code>04_Tro_ly</code> · Chọn một mục để xem cách giao việc.</p><button class="smallbtn" id="add-role">＋ Thêm trợ lý</button></div>'+
  '<div class="layout"><aside><div class="menu" role="group" aria-label="Danh sách trợ lý">'+menu+'</div>'+
  '<div class="under"><b>Quản lý bằng lời</b><br>Chọn trợ lý, rồi chọn việc muốn làm. Bạn có thể sửa câu lệnh trong Codex trước khi gửi.</div></aside>'+
@@ -590,10 +718,10 @@ function pick(i){
    el('detail').innerHTML='<span class="pill paused">'+(states[state]||'Chưa cấu hình')+'</span><h2>'+title+'</h2><p class="desc">Trợ lý cho bước này hiện không hoạt động. Bạn có thể xem danh sách và lấy lệnh khôi phục.</p><p class="pair"><button class="btn" onclick="openDirectory()">Xem trợ lý</button></p>'
    return
  }
- const choices=i===1?'<div id="op"><input type="checkbox" id="bh" '+(addBH?'checked':'')+'><label for="bh">Tạo thêm thư mục BHXH cùng tháng</label></div>':i===0?'<label class="period" style="margin-top:14px;flex-wrap:wrap">Phạm vi đọc <select id="scope"><option value="both">Cả công và lương</option><option value="cong">Chỉ chấm công</option><option value="luong">Chỉ tính lương</option></select></label>':''
- el('detail').innerHTML='<div class="row"><span class="pill">'+when+'</span><span class="tag">Tháng '+month.value+'/'+year.value+'</span></div>'+
+ const choices=i===1?'<div id="op"><input type="checkbox" id="bh" '+(addBH?'checked':'')+'><label for="bh">Tạo thêm thư mục BHXH cùng tháng</label></div>':i===0?'<label class="scope-field">Phạm vi đọc <select id="scope"><option value="both">Cả công và lương</option><option value="cong">Chỉ chấm công</option><option value="luong">Chỉ tính lương</option></select></label>':''
+ el('detail').innerHTML='<div class="row"><span class="pill">'+when+'</span><span class="tag">'+icon('calendar')+'Tháng '+month.value+'/'+year.value+'</span></div>'+
  '<h2>'+title+'</h2><p class="desc">'+intro+'</p>'+choices+'<div id="way">'+route(i===0?mode:kind)+'</div><div class="io"><div><b class="title">Bạn chuẩn bị</b>'+input+'</div><div><b class="title">Kết quả cần nhận</b>'+out+'</div></div>'+
- '<div class="check"><strong>Lưu ý</strong> · '+limit+'</div>'+promptBox(promptNow())+
+ '<div class="check">'+icon('info')+'<span><strong>Lưu ý</strong> · '+limit+'</span></div>'+promptBox(promptNow())+
  (i===0?'<details class="extra"><summary>Ghi nhớ cách đọc cho tháng sau</summary><p>Chỉ gửi lệnh này sau khi bạn đã kiểm tra và đồng ý với cách đọc file. Quy ước được lưu tại <code>03_Cong_Luong/Quy_uoc.md</code>.</p><p class="ex">'+config.remember+'</p><p><button class="smallbtn" onclick="copy(config.remember,\'Đã sao chép lệnh ghi nhớ\')">Sao chép lệnh ghi nhớ</button></p></details>':'')
  if(i===1)el('bh').onchange=e=>{addBH=e.target.checked;refreshOptions()}
  if(i===0){el('scope').value=mode;el('scope').onchange=e=>{mode=e.target.value;refreshOptions()}}
@@ -606,7 +734,7 @@ function render(n){
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(n===Number(b.dataset.tab))))
  if(n===4){showDirectory();return}
  if(n===0){
- view.innerHTML='<div class="layout"><aside><div class="menu" role="group" aria-label="Chọn công việc">'+flows.map(([k,t],i)=>'<button class="step" onclick="pick('+i+')"><span class="num">0'+(i+1)+'</span><span>'+k+'<small>'+t+'</small></span></button>').join('')+'</div><div class="under"><b>Mới bắt đầu?</b><br>Thư mục 2026-12 đã có sẵn. <button class="inline" onclick="render(1)">Xem nơi đặt file</button> hoặc chọn một việc bên trên. Bạn không cần làm đủ 8 mục.</div></aside><article id="detail" class="box" aria-live="polite"></article></div>';pick(step)
+ view.innerHTML='<div class="layout"><aside><div class="menu" role="group" aria-label="Chọn công việc">'+flows.map(([k,t],i)=>'<button class="step" onclick="pick('+i+')"><span class="num">'+icon(workIcons[i])+'</span><span>'+k+'<small>'+t+'</small></span></button>').join('')+'</div><div class="under"><b>Mới bắt đầu?</b><br>Thư mục 2026-12 đã có sẵn. <button class="inline" onclick="render(1)">Xem nơi đặt file</button> hoặc chọn một việc bên trên. Bạn có thể bắt đầu ở bất kỳ bước nào.</div></aside><article id="detail" class="box" aria-live="polite"></article></div>';pick(step)
  }else if(n===1){
  view.innerHTML='<div class="two"><article class="box"><span class="pill">Sơ đồ theo tháng đã chọn</span><h2>Bốn thư mục của bạn</h2><p class="desc">Đường dẫn gợi ý cho tháng đã chọn. Trang này không kiểm tra hoặc tạo thư mục trên máy.</p>'+
  '<pre class="tree"><b>c&amp;b-work/</b>\n├── <b>01_Phap_luat/</b>\n│   ├── Lao_dong/\n│   ├── BHXH/\n│   └── Thue_TNCN/\n├── <b>02_BHXH/</b>\n│   └── <strong>'+period()+'/</strong>\n├── <b>03_Cong_Luong/</b>\n│   └── <strong>'+period()+'/</strong>\n│       ├── 01_Cham_cong/\n│       └── 02_Tinh_luong/\n└── <b>04_Tro_ly/</b></pre>'+
@@ -615,12 +743,11 @@ function render(n){
  '<article class="box"><span class="pill">Cách sắp xếp</span><h2>Đặt file của bạn ở đâu?</h2><div class="guide">'+config.folders.concat([['04_Tro_ly/','Mỗi trợ lý có một thư mục hướng dẫn. Xem nhiệm vụ, phạm vi và yêu cầu mẫu trong mục Trợ lý.']]).map(([name,t])=>'<div><b><code>'+name+'</code></b><p class="desc">'+t+'</p></div>').join('')+'</div>'+
  '<div class="hint">Công, phép, ca và tăng ca để ở <b>01_Cham_cong</b>. Lương, thưởng, phụ cấp và đối soát để ở <b>02_Tinh_luong</b>.</div><p class="desc">Một file có cả công và lương? Giữ một bản trong thư mục lương có giới hạn quyền đọc. Chỉ định rõ sheet được phép dùng. Tránh chia sẻ cả thư mục tháng.</p><p style="margin-top:15px"><button class="inline" onclick="goFlow(0)">Xem cách nhận diện file</button> · <button class="inline" onclick="openDirectory()">Xem danh sách trợ lý</button></p></article></div>'
 
- }else if(n===2){
- view.innerHTML='<div class="hint"><b>Đã có file của công ty?</b> Giữ nguyên file và dùng <button class="inline" onclick="goFlow(0)">Xem file của tôi</button>. Các tiêu đề bên dưới chỉ để tham khảo khi bạn muốn tạo bảng mới.</div><p class="subtitle">Sao chép và dán vào ô A1 của sheet trống. Mỗi cột cách nhau bằng tab. Đặt cột mã ở dạng Text trước khi nhập dữ liệu để giữ số 0 đầu.</p><div class="cardlist">'+tables.map(([k,u,h],i)=>'<article class="box"><div class="row"><h3>'+k+'</h3><button class="smallbtn" aria-label="Sao chép cột '+k+'" onclick="copy(tables['+i+'][2].split(\'|\').join(\'\\t\'),\'Đã sao chép tiêu đề. Dán vào ô A1.\')">Sao chép cột</button></div><p class="desc">'+u+'.</p><details><summary>'+sheets[i]+' · '+h.split('|').length+' cột</summary><div class="ex">'+h.split('|').join(' · ')+'</div></details></article>').join('')+'</div><p class="note">Các mẫu chỉ gồm tiêu đề, chưa có công thức. <button type="button" class="inline" aria-expanded="false" onclick="toggleColumns(this)">Xem tất cả mẫu cột</button></p>'
+
  }
 }
 const reader=el('reader'),docBody=el('doc-body')
-const docNames={handbook:'Sổ tay',rules:'Quy tắc công ty',period:'Phiếu kỳ tùy chọn'}
+const docNames={handbook:'Sổ tay',columns:'Tiêu đề bảng Excel',rules:'Quy tắc công ty',period:'Phiếu kỳ tùy chọn'}
 function guideTableHints(){
  if(!reader.open)return
  for(const table of docBody.querySelectorAll('.doc-grid')){
@@ -633,6 +760,32 @@ function readGuide(key){
  if(!doc)return
  el('doc-name').textContent=docNames[key]||'Hướng dẫn trợ lý'
  docBody.replaceChildren(doc.content.cloneNode(true))
+ if(key==='columns'){
+   for(const line of docBody.querySelectorAll('pre')){
+     line.className='column-headings'
+     const fields=line.textContent.split('\t')
+     const layout=document.createElement('div')
+     layout.className='column-tools'
+     const count=document.createElement('span')
+     count.textContent=fields.length+' cột'
+     const btn=document.createElement('button')
+     btn.className='smallbtn'
+     btn.textContent='Sao chép tiêu đề'
+     btn.onclick=async()=>{
+       try{
+         await navigator.clipboard.writeText(line.textContent)
+         btn.textContent='Đã sao chép'
+         setTimeout(()=>{btn.textContent='Sao chép tiêu đề'},2000)
+       }catch{
+         const selection=getSelection()
+         selection.selectAllChildren(line)
+         btn.textContent='Nhấn ⌘C hoặc Ctrl+C'
+       }
+     }
+     layout.append(count,btn)
+     line.before(layout)
+   }
+ }
  for(const table of docBody.querySelectorAll('.doc-grid')){
    const hint=document.createElement('div')
    hint.className='doc-hint'
@@ -648,10 +801,10 @@ document.addEventListener('click',e=>{
  const trigger=e.target.closest('button[data-open]')
  if(!trigger)return
  const key=trigger.dataset.open
- if(key==='home'||key==='roles'||key==='columns'){
+ if(key==='home'||key==='roles'){
    reader.close()
    if(key==='roles')openDirectory()
-   else{render(key==='columns'?2:0);window.scrollTo(0,0)}
+   else{render(0);window.scrollTo(0,0)}
  }else readGuide(key)
 })
 el('doc-close').onclick=()=>reader.close()
@@ -661,22 +814,30 @@ reader.addEventListener('click',e=>{
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)reader.close()
 })
 window.addEventListener('resize',guideTableHints)
-function toggleColumns(button){
- const expand=button.getAttribute('aria-expanded')!=='true'
- for(const item of view.querySelectorAll('.cardlist details'))item.open=expand
- button.setAttribute('aria-expanded',String(expand))
- button.textContent=expand?'Thu gọn tất cả':'Xem tất cả mẫu cột'
-}
-
 const now=new Date()
 for(let m=1;m<=12;m++){const val=String(m).padStart(2,'0');month.add(new Option('Tháng '+val,val))}
 for(let y=1901;y<=Math.max(2100,now.getFullYear()+10);y++)year.add(new Option(String(y),String(y)))
 month.value=String(now.getMonth()+1).padStart(2,'0');year.value=String(now.getFullYear())
-for(const e of [month,year])e.addEventListener('change',()=>{if(tab<2||tab===4)render(tab)})
+function updatePeriod(){
+ el('prev-month').disabled=year.selectedIndex===0 && month.selectedIndex===0
+ el('next-month').disabled=year.selectedIndex===year.length-1 && month.selectedIndex===11
+ render(tab)
+}
+function moveMonth(delta){
+ const to=year.selectedIndex*12+month.selectedIndex+delta
+ if(to<0||to>=year.length*12)return
+ year.selectedIndex=Math.floor(to/12)
+ month.selectedIndex=to%12
+ updatePeriod()
+}
+el('prev-month').addEventListener('click',()=>moveMonth(-1))
+el('next-month').addEventListener('click',()=>moveMonth(1))
+for(const e of [month,year])e.addEventListener('change',updatePeriod)
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>render(Number(b.dataset.tab))))
 el('close').addEventListener('click',closeClip)
 window.addEventListener('resize',resizePrompt);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeClip()})
-render(location.hash==='#tro-ly'?4:0)
+tab=location.hash==='#tro-ly'?4:0
+updatePeriod()
 window.addEventListener('hashchange',()=>{if(location.hash==='#tro-ly')openDirectory()})
 </script>
 </body>

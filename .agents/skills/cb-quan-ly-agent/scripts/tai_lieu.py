@@ -114,9 +114,10 @@ def documents(rows):
     result[ROOT / "README.md"] = replace_block(ROOT / "README.md", "\n".join(listing))
     data = json.dumps(rows, ensure_ascii=False, indent=2).replace("<", r"\u003c")
     block = '<script type="application/json" id="assistants">\n' + data + '\n</script>'
-    # Chỉ nhúng sổ tay, hai mẫu trống và hồ sơ trợ lý đã sinh. Không quét kho nghiệp vụ.
+    # Chỉ nhúng sổ tay, mẫu trống và hồ sơ trợ lý đã sinh. Không quét kho nghiệp vụ.
     guides = [
         preview("handbook", result[ROOT / "README.md"]),
+        preview("columns", read(ROOT / ".huong_dan/Mau_cot.md")),
         preview("rules", read(ROOT / ".huong_dan/Mau_thiet_lap.md")),
         preview("period", read(ROOT / ".huong_dan/Phieu_ky.md")),
     ]

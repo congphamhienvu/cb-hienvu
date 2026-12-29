@@ -1,6 +1,6 @@
 # Tiêu đề Excel tùy chọn
 
-Nếu có sẵn file, cứ dùng nguyên trạng. Chỉ khi cần lập bảng mới, mở Bat_dau.html và chọn mục Mẫu cột. Cũng có thể sao chép dòng văn bản tương ứng dưới đây vào ô A1. Mỗi cột cách nhau bằng tab. Định dạng cột mã là Text trước khi nhập để giữ số 0 đầu.
+Nếu đã có file, bạn có thể giữ nguyên cấu trúc. Khi cần lập bảng mới, sao chép dòng tiêu đề tương ứng dưới đây vào ô A1 của trang trống. Mỗi cột cách nhau bằng tab. Đặt cột mã ở dạng Text trước khi nhập để giữ số 0 đầu.
 
 ## 1. Nguồn kỳ lương · Nguon
 

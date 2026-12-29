@@ -21,7 +21,7 @@ class ManagerTests(unittest.TestCase):
         self.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name)
         files = ["AGENTS.md", "README.md", "Bat_dau.html", str(MANAGER / "danh_sach.json"),
-                 ".huong_dan/Mau_thiet_lap.md", ".huong_dan/Phieu_ky.md"]
+                 ".huong_dan/Mau_thiet_lap.md", ".huong_dan/Phieu_ky.md", ".huong_dan/Mau_cot.md"]
         for pattern in (".agents/skills/cb-*/SKILL.md", ".codex/agents/cb_*.toml",
                         "04_Tro_ly/cb-*/README.md", str(MANAGER / "kho/cb-*/quy_trinh.md"),
                         str(MANAGER / "kho/cb-*/cau_hinh.toml"), str(MANAGER / "scripts/*.py")):
@@ -128,7 +128,9 @@ class ManagerTests(unittest.TestCase):
         self.assertNotIn('data-tab="3"', html)
         self.assertNotIn("Thử với dữ liệu giả", html)
         self.assertNotIn('href="README.md"', html)
-        for key in ("handbook", "rules", "period", NEW):
+        self.assertNotIn('data-tab="2"', html)
+        self.assertIn('data-open="columns"', html)
+        for key in ("handbook", "rules", "period", "columns", NEW):
             self.assertEqual(html.count(f'<template id="doc-{key}">'), 1)
         self.assertIn("<h3>Quy tắc bổ sung</h3>", html)
         self.assertNotIn("<script>demo()", html)
